@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理者ページ｜ひとよみ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+  <a class="logo" href="index.html">ひとよみ<span class="dot">。</span></a>
+  <span class="tagline">管理者ページ</span>
+  <div class="spacer"></div>
+  <nav><a href="index.html">トップ</a></nav>
+  <select id="lang-select" aria-label="言語切替"></select>
+</div></header>
+<main>
+  <h2 class="section" style="margin-top:10px">管理者ページ</h2>
+  <div id="gate" class="gate-box">
+    <p class="note" style="margin-top:0">簡易ゲートです（本番公開時は正式な認証に置き換えます）。パスワードは <b>hitoyomi-admin</b> です。</p>
+    <input type="password" id="pw" placeholder="パスワード">
+    <button class="act" id="login" type="button">表示する</button>
+    <p class="note" id="err"></p>
+  </div>
+  <div id="panel" style="display:none">
+    <h2 class="section">閲覧数ランキング（全作品・直近30日）</h2>
+    <p class="note">閲覧数＝本文ページが開かれた回数（読了数・評価ではありません）。公開版では初期値＋このブラウザでの閲覧（localStorage）の合算で再現しています。本番では集計基盤で直近30日集計・重複/ボット除外に置き換えます。集計日時：<span id="asof"></span></p>
+    <table class="admin">
+      <thead><tr><th>順位</th><th>タイトル</th><th>カテゴリ</th><th>字数</th><th>読了</th><th>掲載日</th><th>閲覧数（30日）</th><th>マンガ</th><th>翻訳</th></tr></thead>
+      <tbody id="rank"></tbody>
+    </table>
+    <h2 class="section">カテゴリ別サマリ</h2>
+    <table class="admin">
+      <thead><tr><th>カテゴリ</th><th>作品数</th><th>合計閲覧数（30日）</th><th>最も読まれている作品</th><th>上限（100作品）まで</th></tr></thead>
+      <tbody id="gsum"></tbody>
+    </table>
+    <h2 class="section">制作・運用メモ</h2>
+    <p class="note">制作パイプライン：ブレスト→企画確定→作成（1AI）→レビュー2AI（A＝構成・独自性／B＝文章・矛盾・表記・権利）→掲載判定→Drive保管→掲載。ミステリーは「最後の最後でどんでん返しがある型」を過半数にする方針。マンガ版は脚本→作画→別AIレビューの分業。翻訳は直訳せず自然な表現に置き換え、別AIの自然さ確認を通ったものだけを公開する。</p>
+  </div>
+</main>
+<footer class="site"><div class="inner"><span>ひとよみ 管理画面</span></div></footer>
+<script src="data/works.js"></script>
+<script src="assets/app.js"></script>
+<script>
+document.getElementById("login").onclick = () => {
+  if (document.getElementById("pw").value !== "hitoyomi-admin") {
+    document.getElementById("err").textContent = "パスワードが違います。";
+    return;
+  }
+  document.getElementById("gate").style.display = "none";
+  document.getElementById("panel").style.display = "block";
+  document.getElementById("asof").textContent = new Date().toLocaleString("ja-JP");
+  const sorted = [...WORKS].sort((a,b) => viewCount(b) - viewCount(a) || b.date.localeCompare(a.date));
+  document.getElementById("rank").innerHTML = sorted.map((w,i) =>
+    `<tr><td>${i+1}</td><td><a href="work.html?id=${w.id}">${esc(w.title)}</a></td><td>${esc(genreOf(w.genre).name)}</td><td>${w.chars.toLocaleString()}</td><td>約${minutesOf(w)}分</td><td>${esc(w.date)}</td><td>${viewCount(w).toLocaleString()}</td><td>${w.manga && w.manga.status === "script" ? "脚本完成" : "制作中"}</td><td>${w.bodyEn ? "英語あり" : "準備中"}</td></tr>`
+  ).join("");
+  document.getElementById("gsum").innerHTML = GENRES.map(g => {
+    const ws = WORKS.filter(w => w.genre === g.key);
+    const total = ws.reduce((s,w) => s + viewCount(w), 0);
+    const top = [...ws].sort((a,b) => viewCount(b) - viewCount(a))[0];
+    return `<tr><td>${esc(g.name)}</td><td>${ws.length}</td><td>${total.toLocaleString()}</td><td>${top ? esc(top.title) : "—（近日公開）"}</td><td>あと${100 - ws.length}作品</td></tr>`;
+  }).join("");
+};
+</script>
+</body>
+</html>

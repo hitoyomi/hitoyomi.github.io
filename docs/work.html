@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品｜ひとよみ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+  <a class="logo" href="index.html">ひとよみ<span class="dot">。</span></a>
+  <span class="tagline">最大1時間で読み切れる、オリジナル短編小説</span>
+  <div class="spacer"></div>
+  <nav><a href="index.html">トップ</a><a href="admin.html">管理者</a></nav>
+  <select id="lang-select" aria-label="言語切替"></select>
+</div></header>
+<main class="narrow">
+  <div class="backlink"><a id="back" href="index.html">← 一覧へ戻る</a></div>
+  <div class="work-head">
+    <div id="cover-slot"></div>
+    <div class="info">
+      <div class="gname" id="gname"></div>
+      <h1 id="title"></h1>
+      <div class="workmeta" id="meta"></div>
+      <p class="work-syn" id="syn"></p>
+      <div class="actions">
+        <a class="btn-manga" id="btn-manga" href="#">📖 マンガで読む</a>
+        <a class="btn-ghost" id="btn-genre" href="#">このカテゴリの作品一覧</a>
+      </div>
+      <div class="langbar" id="langbar">言語：</div>
+      <div class="fontbar">文字サイズ：
+        <button type="button" data-fs="fs-s">小</button>
+        <button type="button" data-fs="" class="on">標準</button>
+        <button type="button" data-fs="fs-l">大</button>
+      </div>
+    </div>
+  </div>
+  <div id="lang-notice"></div>
+  <article class="reading" id="body"></article>
+  <p class="reading-end">— 了 —</p>
+  <div class="backlink"><a id="back2" href="index.html">← 一覧へ戻る</a></div>
+</main>
+<footer class="site"><div class="inner">
+  <span>ひとよみ — 掲載作品はすべて書き下ろしのオリジナルです。</span>
+  <span><a href="admin.html">管理者ページ</a></span>
+</div></footer>
+<script src="data/works.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const w = workById(id);
+const article = document.getElementById("body");
+if (!w) {
+  document.getElementById("title").textContent = "作品が見つかりません";
+  article.style.display = "none";
+} else {
+  recordView(w.id); // 本文を開いた＝閲覧として数える（人気順・管理者ランキングへ反映）
+  const g = genreOf(w.genre);
+  document.title = w.title + "｜ひとよみ";
+  document.getElementById("cover-slot").innerHTML = coverHTML(w, "cover-hero");
+  const gn = document.getElementById("gname");
+  gn.textContent = g.name; gn.style.color = g.c1;
+  document.getElementById("title").textContent = w.title;
+  document.getElementById("syn").textContent = w.synopsis;
+  document.getElementById("meta").innerHTML =
+    `<span>約${minutesOf(w)}分（${w.chars.toLocaleString()}字）</span><span>${esc(w.date)}掲載</span><span>閲覧 ${viewCount(w).toLocaleString()}（直近30日）</span>`;
+  const back = "genre.html?g=" + w.genre;
+  document.getElementById("back").href = back;
+  document.getElementById("back2").href = back;
+  document.getElementById("btn-genre").href = back;
+  document.getElementById("btn-manga").href = "manga.html?id=" + w.id;
+
+  // 言語切替：英語訳がある作品は英語本文に切替。他言語・未訳は「翻訳準備中」
+  let lang = getLang();
+  const langbar = document.getElementById("langbar");
+  langbar.innerHTML = "言語：" + LANGS.map(l =>
+    `<button type="button" data-lang="${l.code}" class="${l.code === lang ? "on" : ""}">${l.label}</button>`).join("");
+  function renderBody() {
+    const notice = document.getElementById("lang-notice");
+    langbar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+    if (lang === "en" && w.bodyEn) {
+      notice.innerHTML = "";
+      document.getElementById("title").textContent = w.titleEn || w.title;
+      article.classList.add("en");
+      article.innerHTML = w.bodyEn.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("");
+    } else {
+      document.getElementById("title").textContent = w.title;
+      article.classList.remove("en");
+      if (lang !== "ja") {
+        const lname = (LANGS.find(l => l.code === lang) || {}).label || lang;
+        notice.innerHTML = `<div class="lang-notice">この作品の${esc(lname)}版は翻訳準備中です。現在は日本語でお読みいただけます。翻訳は直訳ではなく、その言語で自然な表現に置き換えたうえで、別の確認を経て公開します。</div>`;
+      } else { notice.innerHTML = ""; }
+      article.innerHTML = w.body.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("");
+    }
+  }
+  langbar.querySelectorAll("button").forEach(b => b.onclick = () => { lang = b.dataset.lang; setLang(lang); renderBody(); });
+  renderBody();
+
+  // 文字サイズ
+  document.querySelectorAll(".fontbar button").forEach(b => b.onclick = () => {
+    article.classList.remove("fs-s", "fs-l");
+    if (b.dataset.fs) article.classList.add(b.dataset.fs);
+    document.querySelectorAll(".fontbar button").forEach(x => x.classList.toggle("on", x === b));
+  });
+}
+</script>
+</body>
+</html>

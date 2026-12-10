@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マンガで読む｜ひとよみ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+  <a class="logo" href="index.html">ひとよみ<span class="dot">。</span></a>
+  <span class="tagline">マンガで読む</span>
+  <div class="spacer"></div>
+  <nav><a href="index.html">トップ</a><a href="admin.html">管理者</a></nav>
+  <select id="lang-select" aria-label="言語切替"></select>
+</div></header>
+<main class="narrow">
+  <div class="backlink"><a id="back" href="index.html">← 小説本文へ戻る</a></div>
+  <div class="gname" id="gname" style="font-weight:700;font-size:13.5px;letter-spacing:.14em"></div>
+  <h1 id="title" style="font-family:'Hiragino Mincho ProN','Yu Mincho',serif;font-size:clamp(26px,5vw,38px);margin:8px 0 4px"></h1>
+  <p class="note" id="sub"></p>
+  <div id="content"></div>
+  <div class="backlink"><a id="back2" href="index.html">← 小説本文へ戻る</a></div>
+</main>
+<footer class="site"><div class="inner">
+  <span>ひとよみ — マンガ版も小説と同じ分業（脚本→作画→レビュー）で制作しています。</span>
+</div></footer>
+<script src="data/works.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const w = workById(id);
+if (!w) {
+  document.getElementById("title").textContent = "作品が見つかりません";
+} else {
+  const g = genreOf(w.genre);
+  document.title = w.title + "（マンガ版）｜ひとよみ";
+  const gn = document.getElementById("gname");
+  gn.textContent = g.name + " ／ マンガ版"; gn.style.color = g.c1;
+  document.getElementById("title").textContent = w.title;
+  const back = "work.html?id=" + w.id;
+  document.getElementById("back").href = back;
+  document.getElementById("back2").href = back;
+  const box = document.getElementById("content");
+  if (w.manga && w.manga.status === "script") {
+    document.getElementById("sub").textContent = "この作品はマンガ脚本（全12ページ）が完成し、作画工程に入っています。脚本を公開します。";
+    let html = "";
+    // 脚本を行ごとに整形（見出し・箇条書き・段落）
+    const lines = w.manga.script.split("\n");
+    let buf = [], inList = false;
+    const flush = () => { if (buf.length) { html += `<p>${buf.map(esc).join("<br>")}</p>`; buf = []; } };
+    const closeList = () => { if (inList) { html += "</ul>"; inList = false; } };
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (line.startsWith("## ") || line.startsWith("# ")) { flush(); closeList(); html += `<h3>${esc(line.replace(/^#+\s*/, ""))}</h3>`; }
+      else if (line.startsWith("- ") || line.startsWith("・")) { flush(); if (!inList) { html += "<ul>"; inList = true; } html += `<li>${esc(line.replace(/^[-・]\s*/, ""))}</li>`; }
+      else if (line === "---" || line === "") { flush(); closeList(); }
+      else { closeList(); buf.push(line); }
+    }
+    flush(); closeList();
+    box.innerHTML = `<div class="script-box">${html}</div>`;
+  } else {
+    document.getElementById("sub").textContent = "";
+    box.innerHTML = `<div class="soon-box"><div class="big">マンガ版は制作中です</div>
+      この作品のマンガ版は、原作（小説）からマンガ脚本を作る工程から順次進めています。公開までもうしばらくお待ちください。<br>
+      <a href="${back}">小説本文を読む →</a></div>`;
+  }
+}
+</script>
+</body>
+</html>

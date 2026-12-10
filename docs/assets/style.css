@@ -1,0 +1,259 @@
+/* ひとよみ（Web公開版）— 目を見張るビジュアルと、本文の読みやすさの両立 */
+:root {
+  --ink: #1c1a17;
+  --ink-soft: #55504a;
+  --paper: #faf7f2;
+  --card: #ffffff;
+  --line: #e6ded2;
+  --accent: #b3392f;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(28, 26, 23, .10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  line-height: 1.7;
+}
+a { color: inherit; }
+
+/* ===== ヘッダー ===== */
+header.site {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(250, 247, 242, .92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+header.site .inner {
+  max-width: 1120px; margin: 0 auto; padding: 10px 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.logo {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 28px; font-weight: 700; letter-spacing: .12em; text-decoration: none;
+}
+.logo .dot { color: var(--accent); }
+header.site .tagline { color: var(--ink-soft); font-size: 12.5px; }
+header.site .spacer { flex: 1; }
+header.site nav a { text-decoration: none; font-size: 14px; margin-left: 14px; color: var(--ink-soft); }
+header.site nav a:hover { color: var(--ink); }
+#lang-select {
+  font-size: 13.5px; padding: 5px 8px; border: 1px solid var(--line);
+  border-radius: 999px; background: #fff; color: var(--ink);
+}
+
+/* ===== ヒーロー ===== */
+.hero {
+  position: relative; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(247, 37, 133, .45), transparent 60%),
+    radial-gradient(900px 480px at 8% 110%, rgba(6, 214, 160, .35), transparent 60%),
+    radial-gradient(700px 400px at 55% 120%, rgba(255, 183, 3, .28), transparent 60%),
+    linear-gradient(135deg, #14121f 0%, #232038 55%, #3a2340 100%);
+}
+.hero .inner { max-width: 1120px; margin: 0 auto; padding: 72px 20px 84px; position: relative; }
+.hero .kicker { font-size: 13px; letter-spacing: .35em; opacity: .85; margin: 0 0 10px; }
+.hero h1 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: clamp(64px, 14vw, 148px); line-height: 1.02; margin: 0; letter-spacing: .08em; font-weight: 700;
+}
+.hero h1 .dot { color: #ff6b5e; }
+.hero .lead { font-size: clamp(16px, 2.6vw, 22px); margin: 22px 0 8px; font-weight: 600; }
+.hero .sub { opacity: .85; font-size: 14.5px; max-width: 640px; margin: 0; }
+.hero .stats { display: flex; gap: 28px; margin-top: 34px; flex-wrap: wrap; }
+.hero .stat .num {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 34px; font-weight: 700; line-height: 1;
+}
+.hero .stat .lbl { font-size: 12px; letter-spacing: .18em; opacity: .8; margin-top: 6px; }
+.hero .scroll-hint { margin-top: 40px; font-size: 12px; letter-spacing: .3em; opacity: .65; }
+
+/* ===== レイアウト ===== */
+main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+main.narrow { max-width: 780px; }
+h2.section {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: clamp(26px, 4.5vw, 38px); margin: 52px 0 6px; letter-spacing: .04em;
+}
+.section-sub { color: var(--ink-soft); margin: 0 0 22px; font-size: 14px; }
+
+/* ===== カテゴリカード ===== */
+.genre-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.genre-card {
+  position: relative; display: block; text-decoration: none; color: #fff;
+  border-radius: var(--radius); padding: 22px 20px 18px; min-height: 148px; overflow: hidden;
+  background: linear-gradient(135deg, var(--g1), var(--g2));
+  box-shadow: var(--shadow); transition: transform .18s ease, box-shadow .18s ease;
+}
+.genre-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 18px 38px rgba(28,26,23,.18); }
+.genre-card::after {
+  content: ""; position: absolute; right: -34px; top: -34px; width: 130px; height: 130px;
+  border-radius: 50%; background: rgba(255,255,255,.16);
+}
+.genre-card .gname {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 24px; font-weight: 700; letter-spacing: .03em; position: relative; z-index: 1;
+}
+.genre-card .gdesc { font-size: 12.5px; opacity: .92; margin-top: 6px; position: relative; z-index: 1; }
+.genre-card .gcount {
+  margin-top: 14px; font-size: 12px; font-weight: 700; letter-spacing: .14em;
+  position: relative; z-index: 1;
+}
+.genre-card .gcount.soon {
+  display: inline-block; background: rgba(0,0,0,.28); padding: 2px 10px; border-radius: 999px;
+}
+
+/* ===== 作品カード・表紙 ===== */
+.work-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+.work-card {
+  display: flex; gap: 16px; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px; box-shadow: 0 4px 16px rgba(28,26,23,.05);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.work-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.work-card .title { font-size: 17.5px; font-weight: 700; line-height: 1.45; }
+.work-card .title a { text-decoration: none; }
+.work-card .title a:hover { color: var(--accent); }
+.work-card .syn { color: var(--ink-soft); font-size: 13px; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.work-card .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 10px; font-size: 12px; color: var(--ink-soft); align-items: center; }
+.work-card .meta .gname { color: var(--g1); font-weight: 700; }
+.rank-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%; margin-right: 8px; vertical-align: 2px;
+  background: linear-gradient(135deg, var(--g1), var(--g2)); color: #fff; font-size: 13.5px; font-weight: 700;
+}
+.tag { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.tag-manga { background: #232038; color: #ffd166; }
+.tag-en { background: #e8f4ff; color: #1663a6; }
+
+.cover {
+  border-radius: 10px; overflow: hidden; flex: none; position: relative;
+  box-shadow: 0 6px 18px rgba(28,26,23,.22);
+}
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover-card { width: 104px; height: 148px; }
+.cover-hero { width: min(240px, 60vw); aspect-ratio: 5 / 7; }
+.cover-typo {
+  background: linear-gradient(160deg, var(--g1), var(--g2)); color: #fff;
+  display: flex; flex-direction: column; align-items: center; padding: 12px 8px;
+}
+.cover-typo .cover-genre { font-size: 10px; letter-spacing: .22em; opacity: .9; writing-mode: horizontal-tb; }
+.cover-typo .cover-title {
+  writing-mode: vertical-rl; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-weight: 700; letter-spacing: .06em; margin: auto 0; max-height: 78%;
+  font-size: clamp(13px, 1.6vw, 19px); line-height: 1.5; text-orientation: upright;
+}
+.cover-hero .cover-title { font-size: clamp(20px, 3vw, 28px); }
+.cover-typo .cover-brand { font-size: 9.5px; letter-spacing: .3em; opacity: .85; }
+
+/* ===== ジャンルページ ===== */
+.genre-hero {
+  border-radius: 20px; color: #fff; padding: 38px 30px; margin-top: 6px;
+  background: linear-gradient(120deg, var(--g1), var(--g2)); box-shadow: var(--shadow);
+}
+.genre-hero h1 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: clamp(34px, 6vw, 54px); margin: 0; letter-spacing: .05em;
+}
+.genre-hero p { margin: 8px 0 0; opacity: .94; }
+.sortbar { display: flex; align-items: center; gap: 8px; margin: 26px 0 18px; flex-wrap: wrap; font-size: 14px; }
+.sortbar button, .chip-btn {
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  padding: 7px 16px; border-radius: 999px; cursor: pointer; font-size: 13.5px;
+}
+.sortbar button.on, .chip-btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.note { color: var(--ink-soft); font-size: 13px; }
+.soon-box {
+  border: 2px dashed var(--line); border-radius: var(--radius); padding: 44px 24px;
+  text-align: center; color: var(--ink-soft); background: #fff;
+}
+.soon-box .big { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+
+/* ===== 作品ページ（読みやすさ最優先） ===== */
+.work-head { display: flex; gap: 26px; margin: 10px 0 8px; flex-wrap: wrap; }
+.work-head .info { flex: 1; min-width: 260px; }
+.work-head .gname { font-weight: 700; font-size: 13.5px; letter-spacing: .14em; }
+.work-head h1 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: clamp(28px, 5vw, 42px); line-height: 1.35; margin: 8px 0 12px;
+}
+.workmeta { color: var(--ink-soft); font-size: 13.5px; display: flex; gap: 14px; flex-wrap: wrap; }
+.work-syn { color: var(--ink-soft); font-size: 15px; margin-top: 14px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 6px; }
+.btn-manga {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  background: #232038; color: #ffd166; font-weight: 700; font-size: 15.5px;
+  padding: 12px 24px; border-radius: 999px; box-shadow: var(--shadow);
+}
+.btn-manga:hover { background: #322c4e; }
+.btn-ghost {
+  display: inline-flex; align-items: center; text-decoration: none;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  padding: 12px 20px; border-radius: 999px; font-size: 14.5px;
+}
+.langbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 18px 0 4px; font-size: 13.5px; color: var(--ink-soft); }
+.langbar button {
+  border: 1px solid var(--line); background: #fff; padding: 5px 13px; border-radius: 999px;
+  cursor: pointer; font-size: 13px; color: var(--ink);
+}
+.langbar button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lang-notice {
+  background: #fff7e6; border: 1px solid #f0d48a; color: #7a5b12;
+  border-radius: 12px; padding: 12px 16px; font-size: 14px; margin: 14px 0;
+}
+.fontbar { display: flex; gap: 6px; align-items: center; margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); }
+.fontbar button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 3px 12px; cursor: pointer; }
+.fontbar button.on { background: var(--ink); color: #fff; }
+article.reading {
+  background: #fffdf9; border: 1px solid var(--line); border-radius: 20px;
+  padding: clamp(22px, 5vw, 52px); margin-top: 18px;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 17.5px; line-height: 2.05; letter-spacing: .02em;
+}
+article.reading.fs-s { font-size: 15.5px; }
+article.reading.fs-l { font-size: 20px; }
+article.reading p { margin: 0 0 1.15em; text-indent: 1em; }
+article.reading p:first-child { text-indent: 0; }
+article.reading.en { font-family: Georgia, "Times New Roman", serif; letter-spacing: 0; }
+article.reading.en p { text-indent: 0; }
+.reading-end { text-align: center; color: var(--ink-soft); margin-top: 30px; font-size: 14px; }
+.backlink { margin: 18px 0; }
+.backlink a { color: var(--ink-soft); text-decoration: none; font-size: 14px; }
+.backlink a:hover { color: var(--ink); }
+
+/* ===== マンガページ ===== */
+.manga-cover { max-width: 420px; margin: 18px auto; }
+.manga-cover img { width: 100%; border-radius: 14px; box-shadow: var(--shadow); display: block; }
+.script-box {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(18px, 4vw, 36px); font-size: 14.5px; line-height: 1.9; margin-top: 18px;
+}
+.script-box h3 { font-size: 18px; margin: 26px 0 8px; border-left: 4px solid var(--accent); padding-left: 10px; }
+.script-box h3:first-child { margin-top: 0; }
+.script-box p { margin: 0 0 .7em; }
+.script-box li { margin-bottom: .3em; }
+
+/* ===== 管理者 ===== */
+table.admin { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+table.admin th, table.admin td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+table.admin th { background: #f3eee5; }
+.gate-box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; max-width: 460px; }
+.gate-box input { font-size: 15px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; width: 100%; margin: 10px 0; }
+button.act {
+  background: var(--ink); color: #fff; border: none; padding: 10px 22px;
+  border-radius: 999px; cursor: pointer; font-size: 14.5px;
+}
+
+/* ===== フッター ===== */
+footer.site { border-top: 1px solid var(--line); margin-top: 20px; }
+footer.site .inner {
+  max-width: 1120px; margin: 0 auto; padding: 26px 20px 40px;
+  color: var(--ink-soft); font-size: 13px; display: flex; gap: 18px; flex-wrap: wrap;
+}
+footer.site a { color: var(--ink-soft); }
+
+@media (max-width: 640px) {
+  .work-card { flex-direction: row; }
+  .cover-card { width: 84px; height: 120px; }
+  header.site .tagline { display: none; }
+}

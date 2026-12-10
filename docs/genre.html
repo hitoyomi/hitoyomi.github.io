@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カテゴリ｜ひとよみ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+  <a class="logo" href="index.html">ひとよみ<span class="dot">。</span></a>
+  <span class="tagline">最大1時間で読み切れる、オリジナル短編小説</span>
+  <div class="spacer"></div>
+  <nav><a href="index.html">トップ</a><a href="admin.html">管理者</a></nav>
+  <select id="lang-select" aria-label="言語切替"></select>
+</div></header>
+<main>
+  <div class="backlink"><a href="index.html">← トップへ戻る</a></div>
+  <section class="genre-hero" id="hero">
+    <h1 id="gname"></h1>
+    <p id="gdesc"></p>
+  </section>
+  <div class="sortbar" id="sortbar">
+    並び順：
+    <button id="sort-pop" class="on" type="button">人気順（直近30日の閲覧数）</button>
+    <button id="sort-new" type="button">新着順</button>
+  </div>
+  <div class="work-list" id="list"></div>
+  <div id="soon"></div>
+</main>
+<footer class="site"><div class="inner">
+  <span>ひとよみ — 掲載作品はすべて書き下ろしのオリジナルです。</span>
+  <span><a href="admin.html">管理者ページ</a></span>
+</div></footer>
+<script src="data/works.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const key = new URLSearchParams(location.search).get("g") || "romance";
+const g = genreOf(key) || GENRES[0];
+document.title = g.name + "｜ひとよみ";
+document.getElementById("hero").style.setProperty("--g1", g.c1);
+document.getElementById("hero").style.setProperty("--g2", g.c2);
+document.getElementById("gname").textContent = g.name;
+document.getElementById("gdesc").textContent = g.desc;
+let mode = "pop";
+function render() {
+  const ws = WORKS.filter(w => w.genre === g.key);
+  if (!ws.length) {
+    document.getElementById("sortbar").style.display = "none";
+    document.getElementById("list").innerHTML = "";
+    document.getElementById("soon").innerHTML =
+      `<div class="soon-box"><div class="big">近日公開</div>このカテゴリの作品は現在制作中です。公開までもうしばらくお待ちください。</div>`;
+    return;
+  }
+  const sorted = mode === "pop"
+    ? [...ws].sort((a,b) => viewCount(b) - viewCount(a) || b.date.localeCompare(a.date))
+    : [...ws].sort((a,b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  document.getElementById("list").innerHTML =
+    sorted.map((w,i) => workCard(w, mode === "pop" ? i+1 : 0)).join("");
+  document.getElementById("sort-pop").classList.toggle("on", mode === "pop");
+  document.getElementById("sort-new").classList.toggle("on", mode === "new");
+}
+document.getElementById("sort-pop").onclick = () => { mode = "pop"; render(); };
+document.getElementById("sort-new").onclick = () => { mode = "new"; render(); };
+render();
+</script>
+</body>
+</html>

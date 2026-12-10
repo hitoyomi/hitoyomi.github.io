@@ -4,15 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>カテゴリ｜ひとよみ</title>
+<meta name="description" content="ひとよみのカテゴリ別作品一覧。1作品 約10分（最長12分）で読み切れるオリジナル短編小説。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ひとよみ">
+<meta property="og:title" content="カテゴリ｜ひとよみ">
+<meta property="og:description" content="ひとよみのカテゴリ別作品一覧。1作品 約10分（最長12分）で読み切れるオリジナル短編小説。">
+<meta property="og:url" content="https://hitoyomi.github.io/genre.html">
+<meta property="og:image" content="https://hitoyomi.github.io/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="カテゴリ｜ひとよみ">
+<meta name="twitter:description" content="ひとよみのカテゴリ別作品一覧。1作品 約10分（最長12分）で読み切れるオリジナル短編小説。">
+<meta name="twitter:image" content="https://hitoyomi.github.io/assets/ogp.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="site"><div class="inner">
   <a class="logo" href="index.html">ひとよみ<span class="dot">。</span></a>
-  <span class="tagline">最大1時間で読み切れる、オリジナル短編小説</span>
+  <span class="tagline">すきま時間で読み切れる、オリジナル短編小説</span>
   <div class="spacer"></div>
-  <nav><a href="index.html">トップ</a><a href="admin.html">管理者</a></nav>
-  <select id="lang-select" aria-label="言語切替"></select>
+  <nav><a href="index.html">トップ</a><a href="list.html">全作品一覧</a><a href="later.html">あとで読む</a></nav>
 </div></header>
 <main>
   <div class="backlink"><a href="index.html">← トップへ戻る</a></div>
@@ -20,17 +30,12 @@
     <h1 id="gname"></h1>
     <p id="gdesc"></p>
   </section>
-  <div class="sortbar" id="sortbar">
-    並び順：
-    <button id="sort-pop" class="on" type="button">人気順（直近30日の閲覧数）</button>
-    <button id="sort-new" type="button">新着順</button>
-  </div>
+  <p class="note" style="margin:20px 0 14px">並び順は新着順です。</p>
   <div class="work-list" id="list"></div>
   <div id="soon"></div>
 </main>
 <footer class="site"><div class="inner">
   <span>ひとよみ — 掲載作品はすべて書き下ろしのオリジナルです。</span>
-  <span><a href="admin.html">管理者ページ</a></span>
 </div></footer>
 <script src="data/works.js"></script>
 <script src="assets/app.js"></script>
@@ -42,27 +47,18 @@ document.getElementById("hero").style.setProperty("--g1", g.c1);
 document.getElementById("hero").style.setProperty("--g2", g.c2);
 document.getElementById("gname").textContent = g.name;
 document.getElementById("gdesc").textContent = g.desc;
-let mode = "pop";
-function render() {
-  const ws = WORKS.filter(w => w.genre === g.key);
-  if (!ws.length) {
-    document.getElementById("sortbar").style.display = "none";
-    document.getElementById("list").innerHTML = "";
-    document.getElementById("soon").innerHTML =
-      `<div class="soon-box"><div class="big">近日公開</div>このカテゴリの作品は現在制作中です。公開までもうしばらくお待ちください。</div>`;
-    return;
-  }
-  const sorted = mode === "pop"
-    ? [...ws].sort((a,b) => viewCount(b) - viewCount(a) || b.date.localeCompare(a.date))
-    : [...ws].sort((a,b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
-  document.getElementById("list").innerHTML =
-    sorted.map((w,i) => workCard(w, mode === "pop" ? i+1 : 0)).join("");
-  document.getElementById("sort-pop").classList.toggle("on", mode === "pop");
-  document.getElementById("sort-new").classList.toggle("on", mode === "new");
+const ws = WORKS.filter(w => w.genre === g.key);
+if (!ws.length) {
+  document.getElementById("soon").innerHTML =
+    `<div class="soon-box"><div class="big">近日公開</div>このカテゴリの作品は現在制作中です。公開までもうしばらくお待ちください。</div>`;
+} else {
+  const sorted = [...ws].sort((a,b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  document.getElementById("list").innerHTML = sorted.map(w => workCard(w, 0)).join("");
 }
-document.getElementById("sort-pop").onclick = () => { mode = "pop"; render(); };
-document.getElementById("sort-new").onclick = () => { mode = "new"; render(); };
-render();
+// 戻る操作時の状態復元（2-5）：カテゴリごとにスクロール位置を保存・復元する
+watchWorkLinks("genre-" + g.key);
+const stGenre = takePageState("genre-" + g.key);
+if (stGenre && typeof stGenre.scrollY === "number") window.scrollTo(0, stGenre.scrollY);
 </script>
 </body>
 </html>

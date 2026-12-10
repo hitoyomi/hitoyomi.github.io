@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あとで読む｜ひとよみ</title>
+<meta name="description" content="ひとよみで「あとで読む」に保存した作品の一覧。この端末のこのブラウザにのみ保存されます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ひとよみ">
+<meta property="og:title" content="あとで読む｜ひとよみ">
+<meta property="og:description" content="ひとよみで「あとで読む」に保存した作品の一覧。">
+<meta property="og:url" content="https://hitoyomi.github.io/later.html">
+<meta property="og:image" content="https://hitoyomi.github.io/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="あとで読む｜ひとよみ">
+<meta name="twitter:description" content="ひとよみで「あとで読む」に保存した作品の一覧。">
+<meta name="twitter:image" content="https://hitoyomi.github.io/assets/ogp.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+  <a class="logo" href="index.html">ひとよみ<span class="dot">。</span></a>
+  <span class="tagline">すきま時間で読み切れる、オリジナル短編小説</span>
+  <div class="spacer"></div>
+  <nav><a href="index.html">トップ</a><a href="list.html">全作品一覧</a><a href="later.html">あとで読む</a></nav>
+</div></header>
+<main>
+  <div class="backlink"><a href="index.html">← トップへ戻る</a></div>
+  <h2 class="section" style="margin-top:10px">あとで読む</h2>
+  <p class="section-sub">気になった作品を保存しておく場所です。保存した順に、新しいものから並んでいます。</p>
+  <div class="later-note">保存した作品は、この端末のこのブラウザにのみ保存されます。別の端末やブラウザには引き継がれません。ブラウザのデータ消去などによって、保存した情報が失われることもあります。</div>
+  <p class="filter-count" id="count"></p>
+  <div class="work-list" id="list"></div>
+  <div id="empty"></div>
+</main>
+<footer class="site"><div class="inner">
+  <span>ひとよみ — 掲載作品はすべて書き下ろしのオリジナルです。</span>
+</div></footer>
+<script src="data/works.js"></script>
+<script src="assets/app.js"></script>
+<script>
+function render() {
+  // 保存は作品IDのみ。削除・改名された作品のIDは表示時に除外する（3-1）
+  const saved = loadLater().map(workById).filter(Boolean);
+  document.getElementById("count").textContent = saved.length ? "保存中 " + saved.length + "作品" : "";
+  document.getElementById("list").innerHTML = saved.map(w => workCard(w, 0)).join("");
+  document.getElementById("empty").innerHTML = saved.length ? "" :
+    `<div class="soon-box"><div class="big">まだ保存した作品がありません</div>
+      作品カードや作品ページにある「＋ あとで読む」ボタンから保存できます。<br>
+      <a href="list.html">全作品一覧から探す →</a></div>`;
+}
+render();
+// カードのボタンで保存を解除したら、その場で一覧を更新する
+document.addEventListener("hitoyomi:later-changed", render);
+</script>
+</body>
+</html>

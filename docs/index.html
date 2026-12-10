@@ -3,69 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ひとよみ｜最大1時間で読み切れるオリジナル短編小説</title>
-<meta name="description" content="最大1時間で読み切れて、読み切った満足感が得られるオリジナル短編小説のサイト「ひとよみ」。18カテゴリの書き下ろし短編を掲載。マンガ版と、7言語対応の翻訳（順次公開）も用意しています。">
+<title>ひとよみ｜すきま時間で読み切れるオリジナル短編小説</title>
+<meta name="description" content="1作品 約10分（最長12分）で読み切れて、読み切った満足感が得られるオリジナル短編小説のサイト「ひとよみ」。18カテゴリの書き下ろし短編を掲載。マンガ版と、英語・韓国語・中国語の翻訳（対応作品を順次拡大中）も用意しています。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ひとよみ">
+<meta property="og:title" content="ひとよみ｜すきま時間で読み切れるオリジナル短編小説">
+<meta property="og:description" content="1作品 約10分（最長12分）で読み切れる、書き下ろしのオリジナル短編小説。18カテゴリ掲載中。">
+<meta property="og:url" content="https://hitoyomi.github.io/">
+<meta property="og:image" content="https://hitoyomi.github.io/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ひとよみ｜すきま時間で読み切れるオリジナル短編小説">
+<meta name="twitter:description" content="1作品 約10分（最長12分）で読み切れる、書き下ろしのオリジナル短編小説。18カテゴリ掲載中。">
+<meta name="twitter:image" content="https://hitoyomi.github.io/assets/ogp.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="site"><div class="inner">
   <a class="logo" href="index.html">ひとよみ<span class="dot">。</span></a>
-  <span class="tagline">最大1時間で読み切れる、オリジナル短編小説</span>
+  <span class="tagline">すきま時間で読み切れる、オリジナル短編小説</span>
   <div class="spacer"></div>
-  <nav><a href="#genres">カテゴリ</a><a href="#popular">人気</a><a href="#newest">新着</a><a href="admin.html">管理者</a></nav>
-  <select id="lang-select" aria-label="言語切替"></select>
+  <nav><a href="#recommend">おすすめ</a><a href="#newest">新着</a><a href="#genres">カテゴリ</a><a href="list.html">全作品一覧</a><a href="later.html">あとで読む</a></nav>
 </div></header>
 
 <section class="hero"><div class="inner">
   <p class="kicker">HITOYOMI — ORIGINAL SHORT STORIES</p>
   <h1>ひとよみ<span class="dot">。</span></h1>
   <p class="lead">すきま時間に、読み切る満足感を。</p>
-  <p class="sub">掲載作品はすべて書き下ろしのオリジナル短編。最大1時間で読み切れる長さにそろえ、人気作が上に並びます。小説本文に加えて、マンガ版も順次公開しています。翻訳は7言語対応（翻訳は順次公開）で、現在翻訳本文が読めるのは「町内会、月へ行く」の英語版のみ、ほかの作品・言語は翻訳準備中です。</p>
+  <p class="sub">掲載作品はすべて書き下ろしのオリジナル短編。1作品は約10分（最長でも12分）で読み切れる長さにそろえました。小説本文に加えて、マンガ版も順次公開しています。翻訳は英語・韓国語・中国語に対応し、現在2作品で翻訳本文が読めます（対応作品は順次拡大中です）。</p>
   <div class="stats">
     <div class="stat"><div class="num" id="stat-works">–</div><div class="lbl">掲載作品</div></div>
     <div class="stat"><div class="num">18</div><div class="lbl">カテゴリ</div></div>
-    <div class="stat"><div class="num">60<span style="font-size:18px">分以内</span></div><div class="lbl">すべての作品の読了時間</div></div>
-    <div class="stat"><div class="num">7</div><div class="lbl">言語対応（翻訳は順次公開）</div></div>
+    <div class="stat"><div class="num"><span id="stat-minutes">–</span><span style="font-size:18px">分以内</span></div><div class="lbl">すべての作品の読了時間</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">翻訳対応言語（英語・韓国語・中国語）</div></div>
   </div>
   <p class="scroll-hint">▼ SCROLL</p>
 </div></section>
 
 <main>
-  <h2 class="section" id="genres">カテゴリから選ぶ</h2>
-  <p class="section-sub">18のカテゴリを用意しています。作品は順次追加中です。</p>
-  <div class="genre-grid" id="genre-grid"></div>
+  <form class="searchbar" id="search-form" action="list.html" method="get" role="search">
+    <input type="search" id="search-q" name="q" placeholder="タイトル・あらすじ・キーワードで探す" aria-label="作品を検索">
+    <button type="submit">検索</button>
+  </form>
+  <p class="search-note">例：「図書館」「再会」「猫」など。複数の言葉はスペースで区切ると、両方を含む作品を探します。</p>
 
-  <h2 class="section" id="popular">人気の作品</h2>
-  <p class="section-sub">直近30日の閲覧数が多い順です。本文を開くと閲覧数が記録され、順位に反映されます。</p>
-  <div class="work-list" id="popular"></div>
+  <h2 class="section" id="mood">気分で選ぶ</h2>
+  <p class="section-sub">カテゴリではなく、今の気分から作品を探せます。</p>
+  <div class="mood-chips" id="mood-chips"></div>
+
+  <h2 class="section" id="recommend">編集部のおすすめ</h2>
+  <p class="section-sub">編集部が選んだ、最初に読んでほしい作品です。選定理由つきで紹介します。</p>
+  <div class="work-list" id="recommend-list"></div>
 
   <h2 class="section" id="newest">新着</h2>
   <p class="section-sub">最近掲載された作品です。</p>
   <div class="work-list" id="newest"></div>
+
+  <h2 class="section" id="genres">カテゴリから選ぶ</h2>
+  <p class="section-sub">18のカテゴリを用意しています。作品は順次追加中です。</p>
+  <div class="genre-chips" id="genre-chips"></div>
+
+  <h2 class="section" id="all">全作品一覧</h2>
+  <p class="section-sub">カテゴリ・読了時間・マンガの有無で絞り込んで探せます。</p>
+  <a class="all-link-banner" href="list.html">
+    <span><span class="t">全作品一覧を見る</span><br><span class="s" id="all-banner-sub">全作品を絞り込みで探す</span></span>
+    <span class="arrow">→</span>
+  </a>
 </main>
 
 <footer class="site"><div class="inner">
   <span>ひとよみ — 掲載作品はすべて書き下ろしのオリジナルです。</span>
-  <span><a href="admin.html">管理者ページ</a></span>
 </div></footer>
 
 <script src="data/works.js"></script>
 <script src="assets/app.js"></script>
 <script>
 document.getElementById("stat-works").textContent = WORKS.length;
-document.getElementById("genre-grid").innerHTML = GENRES.map(g => {
+document.getElementById("stat-minutes").textContent = Math.max(...WORKS.map(w => minutesOf(w)));
+document.getElementById("genre-chips").innerHTML = GENRES.map(g => {
   const n = WORKS.filter(w => w.genre === g.key).length;
-  const countHtml = n ? `<div class="gcount">${n} 作品</div>` : `<div class="gcount"><span style="background:rgba(0,0,0,.28);padding:2px 10px;border-radius:999px">近日公開</span></div>`;
-  return `<a class="genre-card" href="genre.html?g=${g.key}" style="--g1:${g.c1};--g2:${g.c2}">
-    <div class="gname">${esc(g.name)}</div>
-    <div class="gdesc">${esc(g.desc)}</div>
-    ${countHtml}
-  </a>`;
+  const countHtml = n ? `<span class="gcount-chip">${n} 作品</span>` : `<span class="gcount-chip">近日公開</span>`;
+  return `<a class="genre-chip${n ? "" : " soon"}" href="genre.html?g=${g.key}" style="--g1:${g.c1};--g2:${g.c2}">${esc(g.name)}${countHtml}</a>`;
 }).join("");
-const byPop = [...WORKS].sort((a,b) => viewCount(b) - viewCount(a) || b.date.localeCompare(a.date));
-document.getElementById("popular").innerHTML = byPop.slice(0,5).map((w,i) => workCard(w, i+1)).join("");
+// 気分タグでの探し方（3-5）：気分ごとの入口を件数つきで出す
+document.getElementById("mood-chips").innerHTML = MOODS.map(m => {
+  const n = WORKS.filter(w => matchMood(w, m.key)).length;
+  return `<a class="mood-chip" href="list.html?mood=${m.key}">${esc(m.label)}<span class="mood-count">${n}作品</span></a>`;
+}).join("");
+const picks = WORKS.filter(w => w.editorReason);
+document.getElementById("recommend-list").innerHTML = picks.map(w => workCard(w, 0, w.editorReason)).join("");
 const byNew = [...WORKS].sort((a,b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
-document.getElementById("newest").innerHTML = byNew.slice(0,5).map(w => workCard(w, 0)).join("");
+document.getElementById("newest").innerHTML = byNew.slice(0,6).map(w => workCard(w, 0)).join("");
+document.getElementById("all-banner-sub").textContent = "全" + WORKS.length + "作品を絞り込みで探す";
+// 戻る操作時の状態復元（2-5）：作品を開いて戻ってきたらスクロール位置を復元する
+watchWorkLinks("index");
+const stIndex = takePageState("index");
+if (stIndex && typeof stIndex.scrollY === "number") window.scrollTo(0, stIndex.scrollY);
 </script>
 </body>
 </html>

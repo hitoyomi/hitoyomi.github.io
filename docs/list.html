@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全作品一覧｜ひとよみ</title>
+<meta name="description" content="ひとよみの全作品一覧。カテゴリ・読了時間・マンガの有無で絞り込んで探せます。1作品 約10分（最長12分）で読み切れるオリジナル短編小説。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ひとよみ">
+<meta property="og:title" content="全作品一覧｜ひとよみ">
+<meta property="og:description" content="ひとよみの全作品一覧。カテゴリ・読了時間・マンガの有無で絞り込んで探せます。">
+<meta property="og:url" content="https://hitoyomi.github.io/list.html">
+<meta property="og:image" content="https://hitoyomi.github.io/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="全作品一覧｜ひとよみ">
+<meta name="twitter:description" content="ひとよみの全作品一覧。カテゴリ・読了時間・マンガの有無で絞り込んで探せます。">
+<meta name="twitter:image" content="https://hitoyomi.github.io/assets/ogp.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+  <a class="logo" href="index.html">ひとよみ<span class="dot">。</span></a>
+  <span class="tagline">すきま時間で読み切れる、オリジナル短編小説</span>
+  <div class="spacer"></div>
+  <nav><a href="index.html">トップ</a><a href="later.html">あとで読む</a></nav>
+</div></header>
+<main>
+  <div class="backlink"><a href="index.html">← トップへ戻る</a></div>
+  <h2 class="section" style="margin-top:10px">全作品一覧</h2>
+  <p class="section-sub">並び順は新着順です。検索と絞り込みで探せます。</p>
+  <div class="searchbar">
+    <input type="search" id="f-q" placeholder="タイトル・あらすじ・キーワードで検索" aria-label="作品を検索">
+    <button type="button" id="f-q-clear">クリア</button>
+  </div>
+  <p class="search-note">タイトル・あらすじ・カテゴリ・タグが対象です（本文全文は対象外）。ひらがな・カタカナ、全角・半角の違いは吸収します。複数の言葉はスペース区切りでAND検索になります。</p>
+  <div id="mood-banner"></div>
+  <div class="filterbar">
+    <label>カテゴリ：
+      <select id="f-genre" aria-label="カテゴリで絞り込み"></select>
+    </label>
+    <label>読了時間：
+      <select id="f-minutes" aria-label="読了時間で絞り込み">
+        <option value="">すべて</option>
+        <option value="8">8分以内</option>
+        <option value="10">10分以内</option>
+      </select>
+    </label>
+    <label>マンガ：
+      <select id="f-manga" aria-label="マンガの有無で絞り込み">
+        <option value="">すべて</option>
+        <option value="published">マンガ版あり</option>
+      </select>
+    </label>
+    <label>翻訳：
+      <select id="f-trans" aria-label="翻訳の有無で絞り込み">
+        <option value="">すべて</option>
+        <option value="yes">翻訳あり</option>
+      </select>
+    </label>
+  </div>
+  <p class="filter-count" id="count"></p>
+  <div class="work-list" id="list"></div>
+  <div id="empty"></div>
+</main>
+<footer class="site"><div class="inner">
+  <span>ひとよみ — 掲載作品はすべて書き下ろしのオリジナルです。</span>
+</div></footer>
+<script src="data/works.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const selGenre = document.getElementById("f-genre");
+const inpQ = document.getElementById("f-q");
+selGenre.innerHTML = `<option value="">すべて</option>` + GENRES.map(g => {
+  const n = WORKS.filter(w => w.genre === g.key).length;
+  return `<option value="${g.key}">${esc(g.name)}（${n}）</option>`;
+}).join("");
+const params = new URLSearchParams(location.search);
+// トップのカテゴリチップ等から ?g= で来た場合は初期値として反映する
+const initGenre = params.get("g");
+if (initGenre && genreOf(initGenre)) selGenre.value = initGenre;
+// 検索語は URL の ?q= に保持する（2-1）。トップの検索フォームからもここへ来る
+if (params.get("q")) inpQ.value = params.get("q");
+// 気分タグでの探し方（3-5）：トップの気分チップから ?mood= で来た場合に絞り込む
+let moodKey = (params.get("mood") && moodOf(params.get("mood"))) ? params.get("mood") : "";
+// 戻る操作時の状態復元（2-5）：?q= が無い場合のみ、保存済みの条件を復元する
+const savedList = params.get("q") ? null : takePageState("list");
+if (savedList) {
+  if (savedList.genre && genreOf(savedList.genre)) selGenre.value = savedList.genre;
+  document.getElementById("f-minutes").value = savedList.minutes || "";
+  document.getElementById("f-manga").value = savedList.manga || "";
+  document.getElementById("f-trans").value = savedList.trans || "";
+  if (savedList.q) inpQ.value = savedList.q;
+  // 気分は URL の指定が優先。URLに無いときだけ保存済みの条件を復元する
+  if (!moodKey && savedList.mood && moodOf(savedList.mood)) moodKey = savedList.mood;
+}
+
+function currentFilters() {
+  return {
+    genre: selGenre.value,
+    minutes: document.getElementById("f-minutes").value,
+    manga: document.getElementById("f-manga").value,
+    trans: document.getElementById("f-trans").value,
+    q: inpQ.value,
+    mood: moodKey,
+  };
+}
+function syncUrlQ() {
+  // 検索語を ?q= に保持し、共有・戻る操作でも検索状態が残るようにする
+  const u = new URL(location.href);
+  const q = inpQ.value.trim();
+  if (q) u.searchParams.set("q", q); else u.searchParams.delete("q");
+  if (moodKey) u.searchParams.set("mood", moodKey); else u.searchParams.delete("mood");
+  history.replaceState(null, "", u);
+}
+function renderMoodBanner() {
+  const banner = document.getElementById("mood-banner");
+  const m = moodOf(moodKey);
+  if (!m) { banner.innerHTML = ""; return; }
+  banner.innerHTML = `<div class="mood-banner"><span>気分「${esc(m.label)}」で表示中</span><button type="button" id="mood-clear">気分の絞り込みを解除</button></div>`;
+  document.getElementById("mood-clear").addEventListener("click", () => {
+    moodKey = ""; syncUrlQ(); render();
+  });
+}
+function render() {
+  const f = currentFilters();
+  renderMoodBanner();
+  const ws = WORKS.filter(w =>
+    (!f.genre || w.genre === f.genre) &&
+    (!f.minutes || minutesOf(w) <= Number(f.minutes)) &&
+    (!f.manga || (w.manga && w.manga.status === f.manga)) &&
+    (!f.trans || (w.translations && w.translations.length > 0)) &&
+    (!f.mood || matchMood(w, f.mood)) &&
+    matchSearch(w, f.q)
+  ).sort((a,b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  document.getElementById("count").textContent = "全" + WORKS.length + "作品中 " + ws.length + "作品";
+  document.getElementById("list").innerHTML = ws.map(w => workCard(w, 0)).join("");
+  const empty = document.getElementById("empty");
+  if (ws.length) { empty.innerHTML = ""; return; }
+  // 0件時（2-1）：おすすめ作品とカテゴリへの逃げ道を表示する
+  const picks = WORKS.filter(w => w.editorReason);
+  empty.innerHTML = `<div class="soon-box"><div class="big">条件に合う作品がありません</div>
+    検索語や絞り込み条件をゆるめてお試しください。<br>
+    <a href="index.html#genres">カテゴリから探す →</a></div>
+    ${picks.length ? `<h2 class="section">編集部のおすすめ</h2><div class="work-list">${picks.map(w => workCard(w, 0, w.editorReason)).join("")}</div>` : ""}`;
+}
+["f-genre", "f-minutes", "f-manga", "f-trans"].forEach(id =>
+  document.getElementById(id).addEventListener("change", render));
+// IME変換中は確定するまで検索を更新しない（2-1）。少し待ってから反映する
+let qTimer = null;
+function onQInput(e) {
+  if (e && e.isComposing) return;
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { syncUrlQ(); render(); }, 160);
+}
+inpQ.addEventListener("input", onQInput);
+inpQ.addEventListener("compositionend", () => onQInput(null));
+document.getElementById("f-q-clear").addEventListener("click", () => {
+  inpQ.value = ""; syncUrlQ(); render(); inpQ.focus();
+});
+render();
+if (savedList && typeof savedList.scrollY === "number") window.scrollTo(0, savedList.scrollY);
+// 作品へ遷移する直前に、条件とスクロール位置を保存する（2-5）
+watchWorkLinks("list", currentFilters);
+</script>
+</body>
+</html>

@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>マンガで読む｜ひとよみ</title>
+<meta name="description" content="ひとよみのマンガ版ページ。小説と同じ分業（脚本→作画→レビュー）で制作したマンガ版が読めます。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ひとよみ">
+<meta property="og:title" content="マンガで読む｜ひとよみ">
+<meta property="og:description" content="ひとよみのマンガ版ページ。小説と同じ分業（脚本→作画→レビュー）で制作したマンガ版が読めます。">
+<meta property="og:image" content="https://hitoyomi.github.io/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="マンガで読む｜ひとよみ">
+<meta name="twitter:description" content="ひとよみのマンガ版ページ。小説と同じ分業（脚本→作画→レビュー）で制作したマンガ版が読めます。">
+<meta name="twitter:image" content="https://hitoyomi.github.io/assets/ogp.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -11,14 +21,14 @@
   <a class="logo" href="index.html">ひとよみ<span class="dot">。</span></a>
   <span class="tagline">マンガで読む</span>
   <div class="spacer"></div>
-  <nav><a href="index.html">トップ</a><a href="admin.html">管理者</a></nav>
-  <select id="lang-select" aria-label="言語切替"></select>
+  <nav><a href="index.html">トップ</a><a href="later.html">あとで読む</a></nav>
 </div></header>
 <main class="narrow">
   <div class="backlink"><a id="back" href="index.html">← 小説本文へ戻る</a></div>
   <div class="gname" id="gname" style="font-weight:700;font-size:13.5px;letter-spacing:.14em"></div>
   <h1 id="title" style="font-family:'Hiragino Mincho ProN','Yu Mincho',serif;font-size:clamp(26px,5vw,38px);margin:8px 0 4px"></h1>
   <p class="note" id="sub"></p>
+  <div id="mode-tabs"></div>
   <div id="content"></div>
   <div class="backlink"><a id="back2" href="index.html">← 小説本文へ戻る</a></div>
 </main>
@@ -35,6 +45,10 @@ if (!w) {
 } else {
   const g = genreOf(w.genre);
   document.title = w.title + "（マンガ版）｜ひとよみ";
+  const ogT = document.querySelector('meta[property="og:title"]');
+  if (ogT) ogT.setAttribute("content", w.title + "（マンガ版）｜ひとよみ");
+  const ogD = document.querySelector('meta[property="og:description"]');
+  if (ogD) ogD.setAttribute("content", w.synopsis);
   const gn = document.getElementById("gname");
   gn.textContent = g.name + " ／ マンガ版"; gn.style.color = g.c1;
   document.getElementById("title").textContent = w.title;
@@ -42,7 +56,17 @@ if (!w) {
   document.getElementById("back").href = back;
   document.getElementById("back2").href = back;
   const box = document.getElementById("content");
-  if (w.manga && w.manga.status === "script") {
+  if (w.manga && w.manga.status === "published" && w.manga.pages && w.manga.pages.length) {
+    // 小説／マンガ切替タブ（2-2）：マンガ側から本文へ戻る導線を兼ねる
+    document.getElementById("mode-tabs").innerHTML =
+      `<nav class="mode-tabs" aria-label="小説とマンガの切り替え">
+         <a href="work.html?id=${w.id}">小説</a>
+         <a href="manga.html?id=${w.id}" class="on" aria-current="page">マンガ</a>
+       </nav>`;
+    document.getElementById("sub").textContent = "マンガ版（全" + w.manga.pages.length + "ページ）";
+    // 先頭画像は優先読み込み、それ以外は遅延読み込み（2-2）
+    box.innerHTML = `<div class="manga-pages">${w.manga.pages.map((p, i) => `<img src="${esc(p)}" alt="${esc(w.title)}（マンガ版）" loading="${i === 0 ? "eager" : "lazy"}">`).join("")}</div>`;
+  } else if (w.manga && w.manga.status === "script") {
     document.getElementById("sub").textContent = "この作品はマンガ脚本（全12ページ）が完成し、作画工程に入っています。脚本を公開します。";
     let html = "";
     // 脚本を行ごとに整形（見出し・箇条書き・段落）

@@ -4,16 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>作品｜ひとよみ</title>
+<meta name="description" content="ひとよみの作品ページ。1作品 約10分（最長12分）で読み切れるオリジナル短編小説。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ひとよみ">
+<meta property="og:title" content="作品｜ひとよみ">
+<meta property="og:description" content="ひとよみの作品ページ。1作品 約10分（最長12分）で読み切れるオリジナル短編小説。">
+<meta property="og:image" content="https://hitoyomi.github.io/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="作品｜ひとよみ">
+<meta name="twitter:description" content="ひとよみの作品ページ。1作品 約10分（最長12分）で読み切れるオリジナル短編小説。">
+<meta name="twitter:image" content="https://hitoyomi.github.io/assets/ogp.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="site"><div class="inner">
   <a class="logo" href="index.html">ひとよみ<span class="dot">。</span></a>
-  <span class="tagline">最大1時間で読み切れる、オリジナル短編小説</span>
+  <span class="tagline">すきま時間で読み切れる、オリジナル短編小説</span>
   <div class="spacer"></div>
-  <nav><a href="index.html">トップ</a><a href="admin.html">管理者</a></nav>
-  <select id="lang-select" aria-label="言語切替"></select>
+  <nav><a href="index.html">トップ</a><a href="list.html">全作品一覧</a><a href="later.html">あとで読む</a></nav>
 </div></header>
+<div class="progress-bar" aria-hidden="true"><span id="progress-fill"></span></div>
 <main class="narrow">
   <div class="backlink"><a id="back" href="index.html">← 一覧へ戻る</a></div>
   <div class="work-head">
@@ -24,65 +34,109 @@
       <div class="workmeta" id="meta"></div>
       <p class="work-syn" id="syn"></p>
       <div class="actions">
-        <a class="btn-manga" id="btn-manga" href="#">📖 マンガで読む</a>
         <a class="btn-ghost" id="btn-genre" href="#">このカテゴリの作品一覧</a>
+        <span id="later-slot"></span>
       </div>
       <div class="langbar" id="langbar">言語：</div>
       <div class="fontbar">文字サイズ：
         <button type="button" data-fs="fs-s">小</button>
-        <button type="button" data-fs="" class="on">標準</button>
+        <button type="button" data-fs="">標準</button>
         <button type="button" data-fs="fs-l">大</button>
+      </div>
+      <div class="fontbar">テーマ：
+        <button type="button" data-theme="auto">自動（端末に合わせる）</button>
+        <button type="button" data-theme="light">ライト</button>
+        <button type="button" data-theme="dark">ダーク</button>
       </div>
     </div>
   </div>
   <div id="lang-notice"></div>
+  <div id="mode-tabs"></div>
+  <div id="resume-slot"></div>
   <article class="reading" id="body"></article>
-  <p class="reading-end">— 了 —</p>
+  <p class="reading-end">― 完 ―</p>
+  <div class="next-works" id="next-works"></div>
   <div class="backlink"><a id="back2" href="index.html">← 一覧へ戻る</a></div>
 </main>
 <footer class="site"><div class="inner">
   <span>ひとよみ — 掲載作品はすべて書き下ろしのオリジナルです。</span>
-  <span><a href="admin.html">管理者ページ</a></span>
 </div></footer>
 <script src="data/works.js"></script>
 <script src="assets/app.js"></script>
 <script>
-const id = new URLSearchParams(location.search).get("id");
+const params = new URLSearchParams(location.search);
+const id = params.get("id");
 const w = workById(id);
+// マンガ表示の状態は URL（?mode=manga）で保持する（2-2）。マンガ公開済みの
+// 作品で mode=manga が指定されたら、マンガページを正の表示として開く
+if (w && params.get("mode") === "manga" && w.manga && w.manga.status === "published") {
+  location.replace("manga.html?id=" + w.id);
+}
 const article = document.getElementById("body");
 if (!w) {
   document.getElementById("title").textContent = "作品が見つかりません";
   article.style.display = "none";
 } else {
-  recordView(w.id); // 本文を開いた＝閲覧として数える（人気順・管理者ランキングへ反映）
+  recordView(w.id); // このブラウザでの閲覧を記録する（将来の既読マーク用。「人気」の表示には使わない）
   const g = genreOf(w.genre);
   document.title = w.title + "｜ひとよみ";
-  document.getElementById("cover-slot").innerHTML = coverHTML(w, "cover-hero");
+  // 共有プレビュー用メタ（JS実行環境向けのベストエフォート）
+  const ogT = document.querySelector('meta[property="og:title"]');
+  if (ogT) ogT.setAttribute("content", w.title + "｜ひとよみ");
+  const ogD = document.querySelector('meta[property="og:description"]');
+  if (ogD) ogD.setAttribute("content", w.synopsis);
+  const twT = document.querySelector('meta[name="twitter:title"]');
+  if (twT) twT.setAttribute("content", w.title + "｜ひとよみ");
+  // 表紙は小さくタイトルの横に置き、本文の開始を早める（2-4）
+  document.getElementById("cover-slot").innerHTML = coverHTML(w, "cover-side");
   const gn = document.getElementById("gname");
   gn.textContent = g.name; gn.style.color = g.c1;
   document.getElementById("title").textContent = w.title;
   document.getElementById("syn").textContent = w.synopsis;
   document.getElementById("meta").innerHTML =
-    `<span>約${minutesOf(w)}分（${w.chars.toLocaleString()}字）</span><span>${esc(w.date)}掲載</span><span>閲覧 ${viewCount(w).toLocaleString()}（直近30日）</span>`;
+    `<span>読了 約${minutesOf(w)}分（${w.chars.toLocaleString()}字）</span><span>${esc(w.date)}掲載</span>`;
   const back = "genre.html?g=" + w.genre;
   document.getElementById("back").href = back;
   document.getElementById("back2").href = back;
   document.getElementById("btn-genre").href = back;
-  document.getElementById("btn-manga").href = "manga.html?id=" + w.id;
+  // 「あとで読む」ボタン（3-1）：作品ページの冒頭にも置く（クリック処理は app.js 共通）
+  document.getElementById("later-slot").innerHTML = laterButtonHTML(w);
 
-  // 言語切替：英語訳がある作品は英語本文に切替。他言語・未訳は「翻訳準備中」
+  // 小説／マンガ切替タブ（2-2）：マンガ公開済みの作品だけに、本文の直前に出す。
+  // 未完成の作品にはタブ自体を出さない
+  if (w.manga && w.manga.status === "published") {
+    document.getElementById("mode-tabs").innerHTML =
+      `<nav class="mode-tabs" aria-label="小説とマンガの切り替え">
+         <a href="work.html?id=${w.id}" class="on" aria-current="page">小説</a>
+         <a href="manga.html?id=${w.id}">マンガ</a>
+       </nav>`;
+  }
+
+  // 言語切替（2-4）：言語ボタンは翻訳がある言語のみ表示し、この作品ページの
+  // 言語バーに一本化する。保存済みの言語にこの作品の翻訳がなければ日本語に戻す
+  const TRANS_ORDER = ["en", "ko", "zh"];
+  const availLangs = [{ code: "ja", label: "日本語" }].concat(
+    TRANS_ORDER.filter(c => (w.translations || []).includes(c))
+      .map(c => LANGS.find(l => l.code === c)));
   let lang = getLang();
+  if (!availLangs.some(l => l.code === lang)) lang = "ja";
   const langbar = document.getElementById("langbar");
-  langbar.innerHTML = "言語：" + LANGS.map(l =>
-    `<button type="button" data-lang="${l.code}" class="${l.code === lang ? "on" : ""}">${l.label}</button>`).join("");
+  if (availLangs.length > 1) {
+    langbar.innerHTML = "言語：" + availLangs.map(l =>
+      `<button type="button" data-lang="${l.code}" class="${l.code === lang ? "on" : ""}">${l.label}</button>`).join("");
+  } else {
+    langbar.style.display = "none";
+  }
   function renderBody() {
     const notice = document.getElementById("lang-notice");
     langbar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
-    if (lang === "en" && w.bodyEn) {
+    const TRANS = { en: ["bodyEn", "titleEn"], ko: ["bodyKo", "titleKo"], zh: ["bodyZh", "titleZh"] };
+    const tf = TRANS[lang];
+    if (tf && w[tf[0]]) {
       notice.innerHTML = "";
-      document.getElementById("title").textContent = w.titleEn || w.title;
+      document.getElementById("title").textContent = w[tf[1]] || w.title;
       article.classList.add("en");
-      article.innerHTML = w.bodyEn.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("");
+      article.innerHTML = w[tf[0]].split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("");
     } else {
       document.getElementById("title").textContent = w.title;
       article.classList.remove("en");
@@ -96,12 +150,89 @@ if (!w) {
   langbar.querySelectorAll("button").forEach(b => b.onclick = () => { lang = b.dataset.lang; setLang(lang); renderBody(); });
   renderBody();
 
-  // 文字サイズ
-  document.querySelectorAll(".fontbar button").forEach(b => b.onclick = () => {
+  // 読了後の次作導線（2-3）：同じカテゴリの作品（現在作を除く）を最大3件と、
+  // おすすめ・新着・カテゴリ一覧への導線を本文末尾に置く
+  const sameGenre = WORKS.filter(x => x.genre === w.genre && x.id !== w.id)
+    .sort((a,b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id)).slice(0, 3);
+  document.getElementById("next-works").innerHTML =
+    `<div class="after-read">${laterButtonHTML(w)}<span class="note">読み終えた作品も、もう一度読みたくなったときのために保存できます（保存先はこの端末のこのブラウザのみです）。</span></div>` +
+    (sameGenre.length ? `<h2>同じカテゴリの作品</h2><div class="work-list">${sameGenre.map(x => workCard(x, 0)).join("")}</div>` : "") +
+    `<div class="next-links">
+       <a class="btn-ghost" href="index.html#recommend">編集部のおすすめ</a>
+       <a class="btn-ghost" href="index.html#newest">新着の作品</a>
+       <a class="btn-ghost" href="${back}">${esc(g.name)}の作品一覧</a>
+     </div>`;
+
+  // 読書設定の保存（3-3）：文字サイズとテーマを保存し、次に開く作品にも引き継ぐ
+  const settings = loadReadingSettings();
+  function applyFontSize() {
     article.classList.remove("fs-s", "fs-l");
-    if (b.dataset.fs) article.classList.add(b.dataset.fs);
-    document.querySelectorAll(".fontbar button").forEach(x => x.classList.toggle("on", x === b));
+    if (settings.fs) article.classList.add(settings.fs);
+    document.querySelectorAll("button[data-fs]").forEach(x =>
+      x.classList.toggle("on", (x.getAttribute("data-fs") || "") === settings.fs));
+  }
+  function applyThemeButtons() {
+    document.querySelectorAll("button[data-theme]").forEach(x =>
+      x.classList.toggle("on", x.getAttribute("data-theme") === settings.theme));
+  }
+  applyFontSize();
+  applyThemeButtons();
+  document.querySelectorAll("button[data-fs]").forEach(b => b.onclick = () => {
+    settings.fs = b.getAttribute("data-fs") || "";
+    saveReadingSettings({ fs: settings.fs });
+    applyFontSize();
   });
+  document.querySelectorAll("button[data-theme]").forEach(b => b.onclick = () => {
+    settings.theme = b.getAttribute("data-theme");
+    saveReadingSettings({ theme: settings.theme });
+    applyThemeButtons();
+  });
+
+  // 読書進捗バー（3-3）と読書位置の保存（3-4）
+  const fill = document.getElementById("progress-fill");
+  function readingRatio() {
+    const start = article.offsetTop - 80;
+    const end = article.offsetTop + article.offsetHeight - window.innerHeight + 80;
+    if (end <= start) return 1;
+    return Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
+  }
+  function scrollToRatio(r) {
+    const start = article.offsetTop - 80;
+    const end = article.offsetTop + article.offsetHeight - window.innerHeight + 80;
+    window.scrollTo(0, start + r * Math.max(0, end - start));
+  }
+  // 「続きから読む」案内（3-4）：前回の読書位置が残っていれば、本文の上に案内を出す。
+  // 案内への回答があるまでは位置を上書きしない（開いただけで消えてしまわないため）
+  let resumePending = false;
+  const savedRatio = getPosition(w.id);
+  if (savedRatio >= 0.05) {
+    resumePending = true;
+    const slot = document.getElementById("resume-slot");
+    slot.innerHTML = `<div class="resume-box"><span>前回、この作品の途中まで読んでいます。</span>
+      <button type="button" id="resume-go">続きから読む</button>
+      <button type="button" id="resume-top">最初から読む</button></div>`;
+    document.getElementById("resume-go").onclick = () => {
+      resumePending = false;
+      slot.innerHTML = "";
+      scrollToRatio(savedRatio);
+    };
+    document.getElementById("resume-top").onclick = () => {
+      resumePending = false;
+      setPosition(w.id, 0);
+      slot.innerHTML = "";
+    };
+  }
+  let posTick = false;
+  function onScrollReading() {
+    const r = readingRatio();
+    if (fill) fill.style.width = (r * 100).toFixed(1) + "%";
+    if (!resumePending && !posTick) {
+      posTick = true;
+      setTimeout(() => { posTick = false; setPosition(w.id, readingRatio()); }, 400);
+    }
+  }
+  window.addEventListener("scroll", onScrollReading, { passive: true });
+  if (fill) fill.style.width = (readingRatio() * 100).toFixed(1) + "%";
 }
 </script>
 </body>

@@ -481,3 +481,10 @@ body.dark .mood-chip .mood-count { background: #2e2a22; color: var(--ink-soft); 
 }
 .bm-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .bm-note { font-size: 12.5px; color: var(--ink-soft); }
+/* しおりボタンを画面下部のフローティングバー化（読んでいる位置でそのまま押せるように） */
+.long-tools {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 60;
+  background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+  border-radius: 999px; padding: 8px 16px; margin: 0; max-width: calc(100vw - 24px);
+}
+.long-nav { padding-bottom: 72px; }

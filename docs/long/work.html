@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品｜ひとよみ長編</title>
+<meta name="description" content="ひとよみ長編の作品ページ。章単位で読み進められるオリジナル長編小説。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ひとよみ長編">
+<meta property="og:title" content="作品｜ひとよみ長編">
+<meta property="og:description" content="章単位で読み進められるオリジナル長編小説。">
+<meta property="og:image" content="https://hitoyomi.github.io/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="作品｜ひとよみ長編">
+<meta name="twitter:description" content="章単位で読み進められるオリジナル長編小説。">
+<meta name="twitter:image" content="https://hitoyomi.github.io/assets/ogp.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+  <a class="logo" href="index.html">ひとよみ長編<span class="dot">。</span></a>
+  <span class="tagline">じっくり読み進める、オリジナル長編小説</span>
+  <div class="mode-switch" role="navigation" aria-label="短編・長編の切り替え"><a class="ms-item" href="../index.html">短編小説</a><span class="ms-item on" aria-current="page">長編小説</span></div>
+  <div class="spacer"></div>
+  <nav><a href="index.html">長編トップ</a><a href="../index.html">短編トップ</a></nav>
+</div></header>
+
+<main class="narrow">
+  <div class="backlink"><a href="index.html">← 長編一覧へ戻る</a></div>
+  <div id="long-work"></div>
+</main>
+
+<footer class="site"><div class="inner">
+  <span>ひとよみ長編 — 掲載作品はすべて書き下ろしのオリジナルです。</span>
+</div></footer>
+
+<script src="long-works.js"></script>
+<script>
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+const params = new URLSearchParams(location.search);
+const root = document.getElementById("long-work");
+const w = LONG_WORKS.find(x => x.id === params.get("id"));
+if (!w || !(w.chapters || []).length) {
+  root.innerHTML = '<p class="long-empty">作品が見つかりませんでした。<a href="index.html">長編一覧へ戻る</a></p>';
+} else {
+  document.title = w.title + "｜ひとよみ長編";
+  let ch = parseInt(params.get("ch") || "1", 10);
+  if (isNaN(ch) || ch < 1) ch = 1;
+  if (ch > w.chapters.length) ch = w.chapters.length;
+  const c = w.chapters[ch - 1];
+  const url = n => "work.html?id=" + encodeURIComponent(w.id) + "&ch=" + n;
+  const chapterLinks = w.chapters.map((cc, i) =>
+    `<a href="${url(i + 1)}"${i + 1 === ch ? ' class="on"' : ""}>${esc(cc.title)}</a>`).join("");
+  const bodyHtml = String(c.body || "").split(/\n\s*\n/).filter(p => p.trim()).map(p => `<p>${esc(p.trim())}</p>`).join("");
+  root.innerHTML = `
+    <div class="gname" style="font-size:12.5px;font-weight:700;color:var(--accent)">${esc(w.genre)}</div>
+    <h1 style="margin:6px 0 4px">${esc(w.title)}</h1>
+    <p class="long-lead">${esc(w.synopsis)}</p>
+    ${w.adaptationNote ? `<p class="section-sub">${esc(w.adaptationNote)}</p>` : ""}
+    <div class="long-chapters">${chapterLinks}</div>
+    <h2 class="section" style="margin-top:18px">${esc(c.title)}</h2>
+    <article class="long-body">${bodyHtml}</article>
+    <nav class="long-nav">
+      ${ch > 1 ? `<a href="${url(ch - 1)}">← 前の章</a>` : '<a class="disabled" href="#">← 前の章</a>'}
+      ${ch < w.chapters.length ? `<a href="${url(ch + 1)}">次の章 →</a>` : '<a class="disabled" href="#">次の章 →</a>'}
+    </nav>`;
+}
+</script>
+</body>
+</html>

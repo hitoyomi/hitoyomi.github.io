@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひとよみ長編｜じっくり読み進めるオリジナル長編小説</title>
+<meta name="description" content="オリジナル長編小説のサイト「ひとよみ長編」。章を追って読み進める、書き下ろしの長編小説を掲載します。短編小説の「ひとよみ」とボタンひとつで行き来できます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ひとよみ長編">
+<meta property="og:title" content="ひとよみ長編｜じっくり読み進めるオリジナル長編小説">
+<meta property="og:description" content="章を追って読み進める、書き下ろしのオリジナル長編小説。">
+<meta property="og:image" content="https://hitoyomi.github.io/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ひとよみ長編｜じっくり読み進めるオリジナル長編小説">
+<meta name="twitter:description" content="章を追って読み進める、書き下ろしのオリジナル長編小説。">
+<meta name="twitter:image" content="https://hitoyomi.github.io/assets/ogp.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+  <a class="logo" href="index.html">ひとよみ長編<span class="dot">。</span></a>
+  <span class="tagline">じっくり読み進める、オリジナル長編小説</span>
+  <div class="mode-switch" role="navigation" aria-label="短編・長編の切り替え"><a class="ms-item" href="../index.html">短編小説</a><span class="ms-item on" aria-current="page">長編小説</span></div>
+  <div class="spacer"></div>
+  <nav><a href="../index.html">短編トップ</a></nav>
+</div></header>
+
+<main>
+  <h2 class="section">長編小説</h2>
+  <p class="long-lead">ここは長編小説の場です。短編の「ひとよみ」が1作品を一気に読み切る場だとすれば、こちらは章を追って、時間をかけて物語の世界に浸る場。掲載作品はすべて書き下ろしのオリジナルで、将来のマンガ化・アニメ化も見据えて作っています。</p>
+  <p class="section-sub">気になる作品は、章ごとに少しずつ読み進められます。</p>
+  <div id="long-list"></div>
+</main>
+
+<footer class="site"><div class="inner">
+  <span>ひとよみ長編 — 掲載作品はすべて書き下ろしのオリジナルです。</span>
+</div></footer>
+
+<script src="long-works.js"></script>
+<script>
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+const list = document.getElementById("long-list");
+if (!LONG_WORKS.length) {
+  list.innerHTML = '<div class="long-empty">第1弾の作品は近日公開です</div>';
+} else {
+  list.innerHTML = LONG_WORKS.map(w => `
+    <a class="long-card" href="work.html?id=${encodeURIComponent(w.id)}">
+      <div class="gname">${esc(w.genre)}</div>
+      <div class="title">${esc(w.title)}</div>
+      <p class="syn">${esc(w.synopsis)}</p>
+      <div class="meta">全${(w.chapters || []).length}章</div>
+    </a>`).join("");
+}
+</script>
+</body>
+</html>

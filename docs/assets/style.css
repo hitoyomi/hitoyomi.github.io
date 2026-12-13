@@ -39,6 +39,50 @@ header.site .spacer { flex: 1; }
 header.site nav { white-space: nowrap; flex: none; }
 header.site nav a { text-decoration: none; font-size: 14px; margin-left: 14px; color: var(--ink-soft); }
 header.site nav a:hover { color: var(--ink); }
+/* 短編／長編 切替ボタン（セグメント型）：全ページのヘッダーで共用 */
+.mode-switch {
+  display: inline-flex; flex: none; align-items: stretch;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  padding: 3px; gap: 2px;
+}
+.mode-switch .ms-item {
+  padding: 4px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  color: var(--ink-soft); text-decoration: none; white-space: nowrap; line-height: 1.5;
+}
+.mode-switch a.ms-item:hover { color: var(--ink); background: var(--paper); }
+.mode-switch .ms-item.on { background: var(--ink); color: #fff; }
+/* ===== 長編小説（long/）固有 ===== */
+.long-lead { color: var(--ink-soft); font-size: 15px; margin: 0 0 8px; }
+.long-empty {
+  border: 1px dashed var(--line); border-radius: var(--radius); background: var(--card);
+  padding: 36px 24px; text-align: center; color: var(--ink-soft); font-size: 15px;
+}
+.long-card {
+  display: block; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 20px; margin-bottom: 14px;
+  box-shadow: 0 4px 16px rgba(28,26,23,.05); text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.long-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.long-card .gname { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+.long-card .title { font-size: 19px; font-weight: 700; margin: 4px 0 6px; }
+.long-card .syn { color: var(--ink-soft); font-size: 13.5px; }
+.long-card .meta { font-size: 12px; color: var(--ink-soft); margin-top: 10px; }
+.long-chapters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+.long-chapters a {
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  padding: 5px 14px; font-size: 13px; text-decoration: none;
+}
+.long-chapters a.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.long-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 36px; }
+.long-nav a {
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  padding: 9px 20px; font-size: 14px; font-weight: 700; text-decoration: none;
+}
+.long-nav a:hover { border-color: var(--ink); }
+.long-nav .disabled { visibility: hidden; }
+.long-body { font-size: 16.5px; line-height: 2; }
+.long-body p { margin: 0 0 1.4em; }
 /* 検索バー（2-1）：トップと全作品一覧で共用 */
 .searchbar { display: flex; gap: 8px; align-items: center; margin: 18px 0 4px; }
 .searchbar input[type="search"] {
@@ -403,5 +447,6 @@ body.dark .mood-chip .mood-count { background: #2e2a22; color: var(--ink-soft); 
   .logo { font-size: 22px; }
   header.site .inner { gap: 10px; padding: 10px 14px; }
   header.site nav a { margin-left: 10px; font-size: 13px; }
+  .mode-switch .ms-item { padding: 3px 9px; font-size: 12px; }
   .all-link-banner .t { font-size: 17px; }
 }

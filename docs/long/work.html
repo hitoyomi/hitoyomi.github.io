@@ -40,6 +40,19 @@
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+const PKEY = "fukayomi_progress_v1", BKEY = "fukayomi_bookmark_v1";
+function loadMap(key) { try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) { return {}; } }
+function saveMap(key, obj) { try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {} }
+function scrollRatio() {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  return max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0;
+}
+function scrollToRatio(r) {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  window.scrollTo(0, Math.round(max * r));
+}
 const params = new URLSearchParams(location.search);
 const root = document.getElementById("long-work");
 const w = LONG_WORKS.find(x => x.id === params.get("id"));
@@ -55,18 +68,76 @@ if (!w || !(w.chapters || []).length) {
   const chapterLinks = w.chapters.map((cc, i) =>
     `<a href="${url(i + 1)}"${i + 1 === ch ? ' class="on"' : ""}>${esc(cc.title)}</a>`).join("");
   const bodyHtml = String(c.body || "").split(/\n\s*\n/).filter(p => p.trim()).map(p => `<p>${esc(p.trim())}</p>`).join("");
+
+  const prog = loadMap(PKEY)[w.id] || null;
+  const bm = loadMap(BKEY)[w.id] || null;
+  let resumeHtml = "";
+  if (bm && bm.ch !== ch) {
+    resumeHtml = `<div class="long-resume"><span>しおりは第${bm.ch}章にはさんであります。</span><a class="long-resume-btn" href="${url(bm.ch)}">しおりの章へ</a></div>`;
+  } else if (!params.get("ch") && prog && prog.ch !== ch && !prog.finished) {
+    resumeHtml = `<div class="long-resume"><span>前回は第${prog.ch}章まで読みました。</span><a class="long-resume-btn" href="${url(prog.ch)}">続きから読む</a></div>`;
+  }
+  const sameSpot = (bm && bm.ch === ch) ? bm : (prog && prog.ch === ch && prog.ratio > 0.02 ? prog : null);
+  const spotHtml = sameSpot ? `<div class="long-resume"><span>前回はこの章の約${Math.round(sameSpot.ratio * 100)}%の位置まで読みました。</span><button type="button" class="long-resume-btn" id="resume-jump">続きの位置へ移動</button></div>` : "";
+
   root.innerHTML = `
     <div class="gname" style="font-size:12.5px;font-weight:700;color:var(--accent)">${esc(w.genre)}</div>
     <h1 style="margin:6px 0 4px">${esc(w.title)}</h1>
     <p class="long-lead">${esc(w.synopsis)}</p>
     ${w.adaptationNote ? `<p class="section-sub">${esc(w.adaptationNote)}</p>` : ""}
     <div class="long-chapters">${chapterLinks}</div>
+    ${resumeHtml}
     <h2 class="section" style="margin-top:18px">${esc(c.title)}</h2>
+    <div class="long-tools">
+      <button type="button" class="bm-btn" id="bm-btn"></button>
+      <span class="bm-note" id="bm-note"></span>
+    </div>
+    ${spotHtml}
     <article class="long-body">${bodyHtml}</article>
     <nav class="long-nav">
       ${ch > 1 ? `<a href="${url(ch - 1)}">← 前の章</a>` : '<a class="disabled" href="#">← 前の章</a>'}
       ${ch < w.chapters.length ? `<a href="${url(ch + 1)}">次の章 →</a>` : '<a class="disabled" href="#">次の章 →</a>'}
     </nav>`;
+
+  // しおりボタン
+  const bmBtn = document.getElementById("bm-btn");
+  const bmNote = document.getElementById("bm-note");
+  function renderBm() {
+    const cur = loadMap(BKEY)[w.id] || null;
+    if (cur) {
+      bmBtn.textContent = "しおりをはずす";
+      bmBtn.classList.add("on");
+      bmNote.textContent = "しおり：第" + cur.ch + "章" + (cur.ch === ch ? "の約" + Math.round(cur.ratio * 100) + "%の位置" : "");
+    } else {
+      bmBtn.textContent = "しおりをはさむ";
+      bmBtn.classList.remove("on");
+      bmNote.textContent = "今読んでいる位置にしおりをはさめます";
+    }
+  }
+  bmBtn.addEventListener("click", () => {
+    const map = loadMap(BKEY);
+    if (map[w.id]) { delete map[w.id]; } else { map[w.id] = { ch: ch, ratio: Math.round(scrollRatio() * 1000) / 1000 }; }
+    saveMap(BKEY, map);
+    renderBm();
+  });
+  renderBm();
+
+  const jump = document.getElementById("resume-jump");
+  if (jump && sameSpot) jump.addEventListener("click", () => scrollToRatio(sameSpot.ratio));
+
+  // 読書位置の自動保存
+  let ticking = false;
+  function record() {
+    const map = loadMap(PKEY);
+    const r = scrollRatio();
+    map[w.id] = { ch: ch, ratio: Math.round(r * 1000) / 1000, finished: ch === w.chapters.length && r >= 0.99, ts: Date.now() };
+    saveMap(PKEY, map);
+  }
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; setTimeout(() => { record(); ticking = false; }, 300); }
+  }, { passive: true });
+  window.addEventListener("beforeunload", record);
+  record();
 }
 </script>
 </body>

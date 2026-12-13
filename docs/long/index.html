@@ -49,16 +49,35 @@ function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 const list = document.getElementById("long-list");
+function loadMap(key) { try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) { return {}; } }
+const progMap = loadMap("fukayomi_progress_v1");
+const bmMap = loadMap("fukayomi_bookmark_v1");
 if (!LONG_WORKS.length) {
   list.innerHTML = '<div class="long-empty">第1弾の作品は近日公開です</div>';
 } else {
-  list.innerHTML = LONG_WORKS.map(w => `
-    <a class="long-card" href="work.html?id=${encodeURIComponent(w.id)}">
+  list.innerHTML = LONG_WORKS.map(w => {
+    const total = (w.chapters || []).length;
+    const prog = progMap[w.id] || null;
+    const bm = bmMap[w.id] || null;
+    let href = "work.html?id=" + encodeURIComponent(w.id);
+    let meta = "全" + total + "章";
+    if (prog && prog.finished) {
+      meta += "（読了）";
+    } else if (prog && prog.ch > 1) {
+      href += "&ch=" + prog.ch;
+      meta += " ／ 第" + prog.ch + "章まで読んでいます（続きから開きます）";
+    } else if (prog && prog.ratio > 0.02) {
+      meta += " ／ 第1章の途中まで読んでいます";
+    }
+    if (bm) meta += " ／ しおり：第" + bm.ch + "章";
+    return `
+    <a class="long-card" href="${href}">
       <div class="gname">${esc(w.genre)}</div>
       <div class="title">${esc(w.title)}</div>
       <p class="syn">${esc(w.synopsis)}</p>
-      <div class="meta">全${(w.chapters || []).length}章</div>
-    </a>`).join("");
+      <div class="meta">${esc(meta)}</div>
+    </a>`;
+  }).join("");
 }
 </script>
 </body>

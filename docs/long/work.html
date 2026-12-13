@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>作品｜ひとよみ長編</title>
-<meta name="description" content="ひとよみ長編の作品ページ。章単位で読み進められるオリジナル長編小説。">
+<title>作品｜ふかよみ</title>
+<meta name="description" content="ふかよみの作品ページ。章単位で読み進められるオリジナル長編小説。">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="ひとよみ長編">
-<meta property="og:title" content="作品｜ひとよみ長編">
+<meta property="og:site_name" content="ふかよみ">
+<meta property="og:title" content="作品｜ふかよみ">
 <meta property="og:description" content="章単位で読み進められるオリジナル長編小説。">
 <meta property="og:image" content="https://hitoyomi.github.io/assets/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="作品｜ひとよみ長編">
+<meta name="twitter:title" content="作品｜ふかよみ">
 <meta name="twitter:description" content="章単位で読み進められるオリジナル長編小説。">
 <meta name="twitter:image" content="https://hitoyomi.github.io/assets/ogp.png">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header class="site"><div class="inner">
-  <a class="logo" href="index.html">ひとよみ長編<span class="dot">。</span></a>
-  <span class="tagline">じっくり読み進める、オリジナル長編小説</span>
+  <a class="logo" href="index.html">ふかよみ<span class="dot">。</span></a>
+  <span class="tagline">今夜も、物語の底へ。</span>
   <div class="mode-switch" role="navigation" aria-label="短編・長編の切り替え"><a class="ms-item" href="../index.html">短編小説</a><span class="ms-item on" aria-current="page">長編小説</span></div>
   <div class="spacer"></div>
   <nav><a href="index.html">長編トップ</a><a href="../index.html">短編トップ</a></nav>
@@ -31,7 +31,7 @@
 </main>
 
 <footer class="site"><div class="inner">
-  <span>ひとよみ長編 — 掲載作品はすべて書き下ろしのオリジナルです。</span>
+  <span>ふかよみ — 掲載作品はすべて書き下ろしのオリジナル長編小説です。</span>
 </div></footer>
 
 <script src="long-works.js"></script>
@@ -45,7 +45,7 @@ const w = LONG_WORKS.find(x => x.id === params.get("id"));
 if (!w || !(w.chapters || []).length) {
   root.innerHTML = '<p class="long-empty">作品が見つかりませんでした。<a href="index.html">長編一覧へ戻る</a></p>';
 } else {
-  document.title = w.title + "｜ひとよみ長編";
+  document.title = w.title + "｜ふかよみ";
   let ch = parseInt(params.get("ch") || "1", 10);
   if (isNaN(ch) || ch < 1) ch = 1;
   if (ch > w.chapters.length) ch = w.chapters.length;

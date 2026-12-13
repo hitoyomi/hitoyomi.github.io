@@ -450,3 +450,14 @@ body.dark .mood-chip .mood-count { background: #2e2a22; color: var(--ink-soft); 
   .mode-switch .ms-item { padding: 3px 9px; font-size: 12px; }
   .all-link-banner .t { font-size: 17px; }
 }
+
+/* ===== 運営者について（about.html） ===== */
+.company {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
+  padding: 6px 22px; margin: 0;
+}
+.company > div { display: flex; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.company > div:last-child { border-bottom: none; }
+.company dt { flex: 0 0 96px; font-weight: 700; }
+.company dd { margin: 0; flex: 1; min-width: 0; }
+@media (max-width: 560px) { .company > div { flex-direction: column; gap: 4px; } }

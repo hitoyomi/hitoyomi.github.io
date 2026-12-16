@@ -11,6 +11,10 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+/* 横スクロール防止（2026-12-16 千里の指摘）：画面幅より広い要素があってもページ全体が左右に動かないようにする */
+html, body { overflow-x: clip; }
+@supports not (overflow: clip) { body { overflow-x: hidden; } }
+img, video, svg { max-width: 100%; }
 body {
   margin: 0; color: var(--ink); background: var(--paper);
   font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
@@ -134,7 +138,7 @@ section[id], div[id="genres"], div[id="all"] { scroll-margin-top: 84px; }
 .section-sub { color: var(--ink-soft); margin: 0 0 22px; font-size: 14px; }
 
 /* ===== カテゴリカード ===== */
-.genre-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.genre-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 16px; }
 .genre-card {
   position: relative; display: block; text-decoration: none; color: #fff;
   border-radius: var(--radius); padding: 22px 20px 18px; min-height: 148px; overflow: hidden;
@@ -160,7 +164,7 @@ section[id], div[id="genres"], div[id="all"] { scroll-margin-top: 84px; }
 }
 
 /* ===== 作品カード・表紙 ===== */
-.work-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+.work-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 18px; }
 .work-card {
   display: flex; gap: 16px; background: var(--card); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 16px; box-shadow: 0 4px 16px rgba(28,26,23,.05);
@@ -318,7 +322,7 @@ section[id], div[id="genres"], div[id="all"] { scroll-margin-top: 84px; }
 .fontbar button.on { background: var(--ink); color: #fff; }
 article.reading {
   background: #fffdf9; border: 1px solid var(--line); border-radius: 20px;
-  padding: clamp(22px, 5vw, 52px); margin-top: 18px;
+  padding: clamp(22px, 5vw, 52px); margin-top: 18px; overflow-wrap: break-word;
   font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
   font-size: 17.5px; line-height: 2.0; letter-spacing: .02em;
 }
@@ -445,8 +449,15 @@ body.dark .mood-chip .mood-count { background: #2e2a22; color: var(--ink-soft); 
   .cover-h .cover-title { font-size: 10.5px; line-height: 1.5; }
   header.site .tagline { display: none; }
   .logo { font-size: 22px; }
-  header.site .inner { gap: 10px; padding: 10px 14px; }
-  header.site nav a { margin-left: 10px; font-size: 13px; }
+  /* ヘッダーはロゴ＋切替ボタン＋ナビ5件でモバイル幅を超えるため、ナビを2行目に折り返す（横はみ出しの主因） */
+  header.site .inner { gap: 6px 10px; padding: 10px 14px; flex-wrap: wrap; }
+  header.site .spacer { display: none; }
+  header.site nav {
+    order: 3; width: 100%; white-space: normal;
+    display: flex; flex-wrap: wrap; gap: 2px 16px;
+  }
+  header.site nav a { margin-left: 0; font-size: 13px; padding: 4px 0; }
+  .mode-switch { margin-left: auto; }
   .mode-switch .ms-item { padding: 3px 9px; font-size: 12px; }
   .all-link-banner .t { font-size: 17px; }
 }

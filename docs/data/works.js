@@ -320,7 +320,8 @@ const WORKS = [
     "manga/fantasy-001/page11.jpg",
     "manga/fantasy-001/page12.jpg"
    ]
-  }
+  },
+  "cover": "covers/fantasy-001.webp"
  },
  {
   "id": "romance-002",
@@ -1491,7 +1492,8 @@ const WORKS = [
     "manga/sf-003/page11.png",
     "manga/sf-003/page12.png"
    ]
-  }
+  },
+  "cover": "covers/sf-003.webp"
  },
  {
   "id": "horror-003",
@@ -4728,7 +4730,8 @@ const WORKS = [
     "manga/sf-009/page11.png",
     "manga/sf-009/page12.png"
    ]
-  }
+  },
+  "cover": "covers/sf-009.webp"
  },
  {
   "id": "comedy-009",
@@ -5228,7 +5231,8 @@ const WORKS = [
     "manga/mystery-010/page11.png",
     "manga/mystery-010/page12.png"
    ]
-  }
+  },
+  "cover": "covers/mystery-010.webp"
  },
  {
   "id": "suspense-010",
@@ -5470,7 +5474,8 @@ const WORKS = [
     "manga/youth-010/page11.png",
     "manga/youth-010/page12.png"
    ]
-  }
+  },
+  "cover": "covers/youth-010.webp"
  },
  {
   "id": "drama-010",

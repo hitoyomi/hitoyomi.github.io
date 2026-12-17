@@ -875,7 +875,8 @@ const WORKS = [
     "manga/tearjerker-001/page11.png",
     "manga/tearjerker-001/page12.png"
    ]
-  }
+  },
+  "cover": "covers/tearjerker-001.webp"
  },
  {
   "id": "gourmet-001",
@@ -1760,7 +1761,8 @@ const WORKS = [
     "manga/adventure-003/page11.png",
     "manga/adventure-003/page12.png"
    ]
-  }
+  },
+  "cover": "covers/adventure-003.webp"
  },
  {
   "id": "daily-003",
@@ -5209,7 +5211,8 @@ const WORKS = [
     "manga/romance-010/page11.png",
     "manga/romance-010/page12.png"
    ]
-  }
+  },
+  "cover": "covers/romance-010.webp"
  },
  {
   "id": "mystery-010",

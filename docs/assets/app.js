@@ -1,10 +1,9 @@
-// ひとよみ（Web公開版）— 閲覧記録（localStorage）と言語設定
+// ひとよみ（Web公開版）— 閲覧記録（localStorage）
 // 閲覧記録 = このブラウザで本文ページが開かれた回数。読者本人の履歴であり
 // 全読者の人気ではないため、「人気順」の並び替えや閲覧数の表示には使わない
 // （ux-improvement-plan.md 2.2）。実集計の導入が決まったら人気順を復活させる。
 // 記録自体は将来の既読マーク（第3弾）等のために保持する。
 const VIEW_KEY = "hitoyomi_views_v2";   // { workId: [timestamp, ...] }
-const LANG_KEY = "hitoyomi_lang";
 const LATER_KEY = "hitoyomi_later_v1";     // 「あとで読む」保存作品IDの配列（3-1）
 const READSET_KEY = "hitoyomi_reading_v1"; // 読書設定 { fs, theme }（3-3）
 const POS_KEY = "hitoyomi_pos_v1";         // 読書位置 { workId: ratio }（3-4）
@@ -25,16 +24,6 @@ function storageJSON(key, fallback) {
   } catch (e) { return fallback; }
 }
 function storageSetJSON(key, value) { return storageSet(key, JSON.stringify(value)); }
-
-const LANGS = [
-  { code: "ja", label: "日本語" },
-  { code: "en", label: "English" },
-  { code: "it", label: "Italiano" },
-  { code: "zh", label: "中文" },
-  { code: "es", label: "Español" },
-  { code: "ko", label: "한국어" },
-  { code: "th", label: "ไทย" },
-];
 
 function loadViewEvents() { return storageJSON(VIEW_KEY, {}); }
 function recordView(id) {
@@ -62,9 +51,6 @@ function minutesOf(work) {
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function getLang() { return storageGet(LANG_KEY) || "ja"; }
-function setLang(code) { storageSet(LANG_KEY, code); }
-
 // 表紙ビジュアル：表紙イラストがある作品（works.js の cover）は画像表紙、
 // ない作品はジャンル色グラデーション＋縦書きタイポグラフィで代替表示する
 // （表紙仕様 spec-v1-final-20261216.md：タイトルは画像に入れずHTMLで表示し、
@@ -82,13 +68,11 @@ function coverHTML(work, sizeClass) {
     <span class="cover-brand">ひとよみ</span>
   </div>`;
 }
-const TRANS_LABELS = { en: "English", ko: "한국어", zh: "中文" };
 function workCard(work, rank, reason) {
   const g = genreOf(work.genre);
   const badge = rank ? `<span class="rank-badge">${rank}</span>` : "";
   // バッジはマンガ公開済みの作品だけに出す（未完成の作品に導線を出さない — 2-2）
   const mangaTag = work.manga && work.manga.status === "published" ? `<span class="tag tag-manga">マンガ版あり</span>` : "";
-  const transTags = (work.translations || []).map(c => `<span class="tag tag-en">${TRANS_LABELS[c] || c}版あり</span>`).join("");
   const readTag = isRead(work.id) ? `<span class="tag tag-read">既読</span>` : "";
   const reasonHtml = reason ? `<div class="pick-reason">編集部のおすすめ：${esc(reason)}</div>` : "";
   return `<article class="work-card" style="--g1:${g.c1};--g2:${g.c2}">
@@ -97,14 +81,12 @@ function workCard(work, rank, reason) {
       <div class="title">${badge}<a href="work.html?id=${work.id}">${esc(work.title)}</a></div>
       <div class="syn">${esc(work.synopsis)}</div>
       ${reasonHtml}
-      <div class="meta"><span class="gname">${esc(g.name)}</span><span>読了 約${minutesOf(work)}分</span><span>${esc(work.date)}掲載</span>${readTag}${mangaTag}${transTags}</div>
+      <div class="meta"><span class="gname">${esc(g.name)}</span><span>読了 約${minutesOf(work)}分</span><span>${esc(work.date)}掲載</span>${readTag}${mangaTag}</div>
       <div class="card-actions">${laterButtonHTML(work)}</div>
     </div>
   </article>`;
 }
-// 言語切替UIは作品ページの言語バーに一本化した（2-4）。ヘッダーのプルダウンは
-// 選んでも画面が変わらず作品側と二重管理になるため廃止（ux-improvement-plan.md 2.5）。
-// getLang/setLang は作品ページの言語バーが使う。
+// 翻訳機能（言語切替・翻訳タグ）は2026-12-18に廃止した。
 
 // ===== 検索（2-1）：タイトル・あらすじ・カテゴリ・タグを対象に横断検索 =====
 // NFKC正規化で全角・半角の揺れを吸収し、ひらがなはカタカナへ寄せて

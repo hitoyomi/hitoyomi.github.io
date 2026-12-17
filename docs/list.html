@@ -52,12 +52,6 @@
         <option value="published">マンガ版あり</option>
       </select>
     </label>
-    <label>翻訳：
-      <select id="f-trans" aria-label="翻訳の有無で絞り込み">
-        <option value="">すべて</option>
-        <option value="yes">翻訳あり</option>
-      </select>
-    </label>
   </div>
   <p class="filter-count" id="count"></p>
   <div class="work-list" id="list"></div>
@@ -90,7 +84,6 @@ if (savedList) {
   if (savedList.genre && genreOf(savedList.genre)) selGenre.value = savedList.genre;
   document.getElementById("f-minutes").value = savedList.minutes || "";
   document.getElementById("f-manga").value = savedList.manga || "";
-  document.getElementById("f-trans").value = savedList.trans || "";
   if (savedList.q) inpQ.value = savedList.q;
   // 気分は URL の指定が優先。URLに無いときだけ保存済みの条件を復元する
   if (!moodKey && savedList.mood && moodOf(savedList.mood)) moodKey = savedList.mood;
@@ -101,7 +94,6 @@ function currentFilters() {
     genre: selGenre.value,
     minutes: document.getElementById("f-minutes").value,
     manga: document.getElementById("f-manga").value,
-    trans: document.getElementById("f-trans").value,
     q: inpQ.value,
     mood: moodKey,
   };
@@ -130,7 +122,6 @@ function render() {
     (!f.genre || w.genre === f.genre) &&
     (!f.minutes || minutesOf(w) <= Number(f.minutes)) &&
     (!f.manga || (w.manga && w.manga.status === f.manga)) &&
-    (!f.trans || (w.translations && w.translations.length > 0)) &&
     (!f.mood || matchMood(w, f.mood)) &&
     matchSearch(w, f.q)
   ).sort((a,b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
@@ -145,7 +136,7 @@ function render() {
     <a href="index.html#genres">カテゴリから探す →</a></div>
     ${picks.length ? `<h2 class="section">編集部のおすすめ</h2><div class="work-list">${picks.map(w => workCard(w, 0, w.editorReason)).join("")}</div>` : ""}`;
 }
-["f-genre", "f-minutes", "f-manga", "f-trans"].forEach(id =>
+["f-genre", "f-minutes", "f-manga"].forEach(id =>
   document.getElementById(id).addEventListener("change", render));
 // IME変換中は確定するまで検索を更新しない（2-1）。少し待ってから反映する
 let qTimer = null;

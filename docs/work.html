@@ -38,7 +38,6 @@
         <a class="btn-ghost" id="btn-genre" href="#">このカテゴリの作品一覧</a>
         <span id="later-slot"></span>
       </div>
-      <div class="langbar" id="langbar">言語：</div>
       <div class="fontbar">文字サイズ：
         <button type="button" data-fs="fs-s">小</button>
         <button type="button" data-fs="">標準</button>
@@ -51,7 +50,6 @@
       </div>
     </div>
   </div>
-  <div id="lang-notice"></div>
   <div id="mode-tabs"></div>
   <div id="resume-slot"></div>
   <article class="reading" id="body"></article>
@@ -114,43 +112,8 @@ if (!w) {
        </nav>`;
   }
 
-  // 言語切替（2-4）：言語ボタンは翻訳がある言語のみ表示し、この作品ページの
-  // 言語バーに一本化する。保存済みの言語にこの作品の翻訳がなければ日本語に戻す
-  const TRANS_ORDER = ["en", "ko", "zh"];
-  const availLangs = [{ code: "ja", label: "日本語" }].concat(
-    TRANS_ORDER.filter(c => (w.translations || []).includes(c))
-      .map(c => LANGS.find(l => l.code === c)));
-  let lang = getLang();
-  if (!availLangs.some(l => l.code === lang)) lang = "ja";
-  const langbar = document.getElementById("langbar");
-  if (availLangs.length > 1) {
-    langbar.innerHTML = "言語：" + availLangs.map(l =>
-      `<button type="button" data-lang="${l.code}" class="${l.code === lang ? "on" : ""}">${l.label}</button>`).join("");
-  } else {
-    langbar.style.display = "none";
-  }
-  function renderBody() {
-    const notice = document.getElementById("lang-notice");
-    langbar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
-    const TRANS = { en: ["bodyEn", "titleEn"], ko: ["bodyKo", "titleKo"], zh: ["bodyZh", "titleZh"] };
-    const tf = TRANS[lang];
-    if (tf && w[tf[0]]) {
-      notice.innerHTML = "";
-      document.getElementById("title").textContent = w[tf[1]] || w.title;
-      article.classList.add("en");
-      article.innerHTML = w[tf[0]].split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("");
-    } else {
-      document.getElementById("title").textContent = w.title;
-      article.classList.remove("en");
-      if (lang !== "ja") {
-        const lname = (LANGS.find(l => l.code === lang) || {}).label || lang;
-        notice.innerHTML = `<div class="lang-notice">この作品の${esc(lname)}版は翻訳準備中です。現在は日本語でお読みいただけます。翻訳は直訳ではなく、その言語で自然な表現に置き換えたうえで、別の確認を経て公開します。</div>`;
-      } else { notice.innerHTML = ""; }
-      article.innerHTML = w.body.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("");
-    }
-  }
-  langbar.querySelectorAll("button").forEach(b => b.onclick = () => { lang = b.dataset.lang; setLang(lang); renderBody(); });
-  renderBody();
+  // 本文表示：翻訳機能は2026-12-18に廃止したため、日本語本文のみを表示する
+  article.innerHTML = w.body.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("");
 
   // 読了後の次作導線（2-3）：同じカテゴリの作品（現在作を除く）を最大3件と、
   // おすすめ・新着・カテゴリ一覧への導線を本文末尾に置く

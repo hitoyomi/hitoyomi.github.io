@@ -1,5 +1,5 @@
 // ふかよみ（Web公開版）データ — 作品が決まり次第ここへ追加する（手動管理）
-// 構造: { id, title, genre, synopsis, adaptationNote, date, completedDate, chapters: [{ title, date, body }] }（date=公開日、completedDate=完結日）
+// 構造: { id, title, genre, synopsis, adaptationNote, date, completedDate, cover, chapters: [{ title, date, body }] }（date=公開日、completedDate=完結日、cover=表紙イラストのパス（長編ページからの相対パス。表紙未制作の作品には付けない））
 const LONG_WORKS =[
   {
     "id": "long-001",
@@ -689,6 +689,7 @@ const LONG_WORKS =[
     "adaptationNote": "金属加工工場の現場と朝の暖機から始まる職場の日常、二人だけが知る秘密を抱えた共同経営の緊張感が映像映えする構成です。",
     "date": "2026-12-15",
     "completedDate": "2026-12-16",
+    "cover": "../covers/long-011.webp",
     "chapters": [
       {
         "title": "第1章「社長と専務」",
@@ -755,6 +756,7 @@ const LONG_WORKS =[
     "adaptationNote": "縁側とアルバムを中心にした静かな画づくり、季節で変わる祖母の家の光、写真と鉛筆という小道具の積み重ねが映像映えする構成です。",
     "date": "2026-12-15",
     "completedDate": "2026-12-17",
+    "cover": "../covers/long-012.webp",
     "chapters": [
       {
         "title": "第1章　日曜日の約束",

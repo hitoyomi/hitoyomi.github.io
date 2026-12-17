@@ -81,11 +81,16 @@ if (!w || !(w.chapters || []).length) {
   const spotHtml = sameSpot ? `<div class="long-resume"><span>前回はこの章の約${Math.round(sameSpot.ratio * 100)}%の位置まで読みました。</span><button type="button" class="long-resume-btn" id="resume-jump">続きの位置へ移動</button></div>` : "";
 
   root.innerHTML = `
+    <div class="long-head">
+      ${w.cover ? `<img class="long-cover" src="${esc(w.cover)}" alt="『${esc(w.title)}』の表紙イラスト">` : ""}
+      <div class="long-head-main">
     <div class="gname" style="font-size:12.5px;font-weight:700;color:var(--accent)">${esc(w.genre)}</div>
     <h1 style="margin:6px 0 4px">${esc(w.title)}</h1>
     <p class="long-lead">${esc(w.synopsis)}</p>
     ${w.adaptationNote ? `<p class="section-sub">${esc(w.adaptationNote)}</p>` : ""}
     ${w.date ? `<p class="section-sub">${esc(w.date)}公開${w.completedDate && w.completedDate !== w.date ? `・${esc(w.completedDate)}完結` : ""} ／ 全${w.chapters.length}章</p>` : ""}
+      </div>
+    </div>
     <div class="long-chapters">${chapterLinks}</div>
     ${resumeHtml}
     <h2 class="section" style="margin-top:18px">${esc(c.title)}</h2>

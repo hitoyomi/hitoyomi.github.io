@@ -73,11 +73,14 @@ if (!LONG_WORKS.length) {
     }
     if (bm) meta += " ／ しおり：第" + bm.ch + "章";
     return `
-    <a class="long-card" href="${href}">
+    <a class="long-card${w.cover ? " has-cover" : ""}" href="${href}">
+      ${w.cover ? `<img class="long-card-cover" src="${esc(w.cover)}" alt="『${esc(w.title)}』の表紙イラスト" loading="lazy">` : ""}
+      <div class="long-card-main">
       <div class="gname">${esc(w.genre)}</div>
       <div class="title">${esc(w.title)}</div>
       <p class="syn">${esc(w.synopsis)}</p>
       <div class="meta">${esc(meta)}</div>
+      </div>
     </a>`;
   }).join("");
 }

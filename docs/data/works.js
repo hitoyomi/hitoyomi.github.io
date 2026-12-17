@@ -457,7 +457,8 @@ const WORKS = [
     "manga/comedy-002/page11.png",
     "manga/comedy-002/page12.png"
    ]
-  }
+  },
+  "cover": "covers/comedy-002.webp"
  },
  {
   "id": "historical-002",
@@ -562,7 +563,8 @@ const WORKS = [
     "manga/mystery-003/page11.png",
     "manga/mystery-003/page12.png"
    ]
-  }
+  },
+  "cover": "covers/mystery-003.webp"
  },
  {
   "id": "suspense-001",
@@ -5391,7 +5393,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/comedy-010.webp"
  },
  {
   "id": "historical-010",
@@ -5423,7 +5426,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/historical-010.webp"
  },
  {
   "id": "fantasy-010",
@@ -5455,7 +5459,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/fantasy-010.webp"
  },
  {
   "id": "youth-010",

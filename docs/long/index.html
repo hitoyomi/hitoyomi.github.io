@@ -61,6 +61,8 @@ if (!LONG_WORKS.length) {
     const bm = bmMap[w.id] || null;
     let href = "work.html?id=" + encodeURIComponent(w.id);
     let meta = "全" + total + "章";
+    if (w.date) meta += " ／ " + w.date + "公開";
+    if (w.completedDate && w.completedDate !== w.date) meta += "・" + w.completedDate + "完結";
     if (prog && prog.finished) {
       meta += "（読了）";
     } else if (prog && prog.ch > 1) {

@@ -85,9 +85,11 @@ if (!w || !(w.chapters || []).length) {
     <h1 style="margin:6px 0 4px">${esc(w.title)}</h1>
     <p class="long-lead">${esc(w.synopsis)}</p>
     ${w.adaptationNote ? `<p class="section-sub">${esc(w.adaptationNote)}</p>` : ""}
+    ${w.date ? `<p class="section-sub">${esc(w.date)}公開${w.completedDate && w.completedDate !== w.date ? `・${esc(w.completedDate)}完結` : ""} ／ 全${w.chapters.length}章</p>` : ""}
     <div class="long-chapters">${chapterLinks}</div>
     ${resumeHtml}
     <h2 class="section" style="margin-top:18px">${esc(c.title)}</h2>
+    ${c.date ? `<p class="section-sub">この章は${esc(c.date)}に公開しました</p>` : ""}
     <div class="long-tools">
       <button type="button" class="bm-btn" id="bm-btn"></button>
       <span class="bm-note" id="bm-note"></span>

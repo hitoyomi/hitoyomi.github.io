@@ -65,11 +65,16 @@ function esc(s) {
 function getLang() { return storageGet(LANG_KEY) || "ja"; }
 function setLang(code) { storageSet(LANG_KEY, code); }
 
-// 表紙ビジュアル：全作品ともジャンル色グラデーション＋縦書きタイポグラフィに統一
-// （表紙にマンガのイラストは使わない — 2026-12-11 千里の指示）
+// 表紙ビジュアル：表紙イラストがある作品（works.js の cover）は画像表紙、
+// ない作品はジャンル色グラデーション＋縦書きタイポグラフィで代替表示する
+// （表紙仕様 spec-v1-final-20261216.md：タイトルは画像に入れずHTMLで表示し、
+// カードでは表紙の隣の作品情報、作品ページでは見出しとして表示される）
 // 長い題名は縦書きが表紙に収まらず崩れるため、横書きレイアウトに切り替える（1-3）
 function coverHTML(work, sizeClass) {
   const g = genreOf(work.genre);
+  if (work.cover) {
+    return `<div class="cover cover-img ${sizeClass}"><img src="${esc(work.cover)}" alt="『${esc(work.title)}』の表紙イラスト" loading="lazy"></div>`;
+  }
   const longCls = work.title.length > 12 ? " cover-h" : "";
   return `<div class="cover cover-typo ${sizeClass}${longCls}" style="--g1:${g.c1};--g2:${g.c2}">
     <span class="cover-genre">${esc(g.name)}</span>

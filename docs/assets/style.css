@@ -72,6 +72,13 @@ header.site nav a:hover { color: var(--ink); }
 .long-card .title { font-size: 19px; font-weight: 700; margin: 4px 0 6px; }
 .long-card .syn { color: var(--ink-soft); font-size: 13.5px; }
 .long-card .meta { font-size: 12px; color: var(--ink-soft); margin-top: 10px; }
+/* 長編の表紙イラスト（表紙仕様 spec-v1-final-20261216.md）：タイトルはHTML表示のまま、絵だけを添える */
+.long-card.has-cover { display: flex; gap: 16px; align-items: flex-start; }
+.long-card-cover { width: 88px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; flex: none; box-shadow: 0 4px 12px rgba(28,26,23,.18); }
+.long-card-main { flex: 1; min-width: 0; }
+.long-head { display: flex; gap: 18px; align-items: flex-start; }
+.long-cover { width: 128px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; flex: none; box-shadow: 0 6px 18px rgba(28,26,23,.22); }
+.long-head-main { flex: 1; min-width: 0; }
 .long-chapters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
 .long-chapters a {
   border: 1px solid var(--line); border-radius: 999px; background: #fff;
@@ -191,6 +198,8 @@ section[id], div[id="genres"], div[id="all"] { scroll-margin-top: 84px; }
   box-shadow: 0 6px 18px rgba(28,26,23,.22);
 }
 .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 画像表紙（表紙仕様 spec-v1-final-20261216.md）：枠いっぱいに画像を敷く */
+.cover-img img { position: absolute; inset: 0; }
 .cover-card { width: 104px; height: 148px; }
 .cover-hero { width: min(240px, 60vw); aspect-ratio: 5 / 7; }
 /* 作品ページ上部整理（2-4）：表紙は小さくタイトルの横に置き、本文の開始を早める */
@@ -458,6 +467,8 @@ body.dark button.act { background: var(--ink); color: #16140f; }
   .work-card { flex-direction: row; }
   .cover-card { width: 84px; height: 120px; }
   .cover-h .cover-title { font-size: 10.5px; line-height: 1.5; }
+  .long-card-cover { width: 68px; }
+  .long-cover { width: 96px; }
   header.site .tagline { display: none; }
   .logo { font-size: 22px; }
   /* ヘッダーはロゴ＋切替ボタン＋ナビ5件でモバイル幅を超えるため、ナビを2行目に折り返す（横はみ出しの主因） */

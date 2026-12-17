@@ -88,7 +88,7 @@ if (!w || !(w.chapters || []).length) {
     <h1 style="margin:6px 0 4px">${esc(w.title)}</h1>
     <p class="long-lead">${esc(w.synopsis)}</p>
     ${w.adaptationNote ? `<p class="section-sub">${esc(w.adaptationNote)}</p>` : ""}
-    ${w.date ? `<p class="section-sub">${esc(w.date)}公開${w.completedDate && w.completedDate !== w.date ? `・${esc(w.completedDate)}完結` : ""} ／ 全${w.chapters.length}章</p>` : ""}
+    ${w.completedDate ? `<p class="section-sub">${esc(w.completedDate)}完結 ／ 全${w.chapters.length}章</p>` : (w.date ? `<p class="section-sub">${esc(w.date)}公開 ／ 全${w.chapters.length}章</p>` : "")}
       </div>
     </div>
     <div class="long-chapters">${chapterLinks}</div>

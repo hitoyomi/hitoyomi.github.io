@@ -442,6 +442,17 @@ body.dark .pick-reason { background: #2e2716; color: #e8cf8f; border-color: #6b5
 body.dark .tag-read { background: #2e2a22; color: #a89f8d; }
 body.dark .tag-en { background: #17334d; color: #9ecdf5; }
 body.dark .mood-chip .mood-count { background: #2e2a22; color: var(--ink-soft); }
+/* ダークモードで --ink 背景＋白文字になる要素（2026-12-17 千里の指摘）：
+   ダークでは --ink が明色（#ece7dc）に反転し背景がクリーム色になるため、
+   白文字のままだと読めない。背景は --ink のまま、文字色を濃色にして両モードで読めるようにする。
+   （.sortbar/.chip-btn/.fontbar の .on は上のダーク上書きで背景が var(--card) になるため、背景もここで戻す） */
+body.dark .mode-switch .ms-item.on,
+body.dark .long-chapters a.on,
+body.dark .searchbar button,
+body.dark .all-link-banner,
+body.dark .sortbar button.on, body.dark .chip-btn.on,
+body.dark .fontbar button.on,
+body.dark button.act { background: var(--ink); color: #16140f; }
 
 @media (max-width: 640px) {
   .work-card { flex-direction: row; }

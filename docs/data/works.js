@@ -899,7 +899,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/gourmet-001.webp"
  },
  {
   "id": "animal-001",
@@ -928,7 +929,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/animal-001.webp"
  },
  {
   "id": "romance-003",

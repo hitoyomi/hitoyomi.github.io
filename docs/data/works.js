@@ -619,7 +619,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/horror-001.webp"
  },
  {
   "id": "sf-001",
@@ -708,7 +709,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/family-001.webp"
  },
  {
   "id": "work-001",

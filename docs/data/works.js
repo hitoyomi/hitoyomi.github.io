@@ -1549,7 +1549,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/horror-003.webp"
  },
  {
   "id": "drama-003",
@@ -1825,7 +1826,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/tearjerker-003.webp"
  },
  {
   "id": "gourmet-003",

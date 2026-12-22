@@ -973,7 +973,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/romance-003.webp"
  },
  {
   "id": "youth-003",

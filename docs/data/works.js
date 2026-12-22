@@ -1437,7 +1437,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/animal-002.webp"
  },
  {
   "id": "suspense-003",

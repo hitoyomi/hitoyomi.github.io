@@ -1029,7 +1029,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/comedy-003.webp"
  },
  {
   "id": "historical-003",

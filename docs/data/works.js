@@ -770,7 +770,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/sports-001.webp"
  },
  {
   "id": "adventure-001",

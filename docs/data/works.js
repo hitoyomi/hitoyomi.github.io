@@ -1172,7 +1172,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/sf-002.webp"
  },
  {
   "id": "drama-002",

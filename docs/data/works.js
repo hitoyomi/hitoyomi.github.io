@@ -384,7 +384,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/youth-002.webp"
  },
  {
   "id": "mystery-002",
@@ -1316,7 +1317,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/adventure-002.webp"
  },
  {
   "id": "daily-002",

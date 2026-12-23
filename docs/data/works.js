@@ -1917,7 +1917,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/suspense-004.webp"
  },
  {
   "id": "horror-004",

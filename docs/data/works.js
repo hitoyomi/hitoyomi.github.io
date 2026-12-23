@@ -2094,7 +2094,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/drama-004.webp"
  },
  {
   "id": "family-004",
@@ -2152,7 +2153,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/work-004.webp"
  },
  {
   "id": "sports-004",
@@ -2180,7 +2182,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/sports-004.webp"
  },
  {
   "id": "adventure-004",
@@ -2236,7 +2239,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/daily-004.webp"
  },
  {
   "id": "youth-004",
@@ -2326,7 +2330,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/gourmet-004.webp"
  },
  {
   "id": "animal-004",

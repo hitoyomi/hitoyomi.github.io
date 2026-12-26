@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ひとよみ｜すきま時間で読み切れるオリジナル短編小説</title>
-<meta name="description" content="1作品 約10分（最長12分）で読み切れて、読み切った満足感が得られるオリジナル短編小説のサイト「ひとよみ」。18カテゴリの書き下ろし短編を掲載。マンガ版も用意しています。">
+<meta name="description" content="1作品 約10分で読み切れて、読み切った満足感が得られるオリジナル短編小説のサイト「ひとよみ」。18カテゴリの書き下ろし短編を掲載。マンガ版も用意しています。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ひとよみ">
 <meta property="og:title" content="ひとよみ｜すきま時間で読み切れるオリジナル短編小説">
-<meta property="og:description" content="1作品 約10分（最長12分）で読み切れる、書き下ろしのオリジナル短編小説。18カテゴリ掲載中。">
+<meta property="og:description" content="1作品 約10分で読み切れる、書き下ろしのオリジナル短編小説。18カテゴリ掲載中。">
 <meta property="og:url" content="https://hitoyomi.github.io/">
 <meta property="og:image" content="https://hitoyomi.github.io/assets/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ひとよみ｜すきま時間で読み切れるオリジナル短編小説">
-<meta name="twitter:description" content="1作品 約10分（最長12分）で読み切れる、書き下ろしのオリジナル短編小説。18カテゴリ掲載中。">
+<meta name="twitter:description" content="1作品 約10分で読み切れる、書き下ろしのオリジナル短編小説。18カテゴリ掲載中。">
 <meta name="twitter:image" content="https://hitoyomi.github.io/assets/ogp.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -30,11 +30,11 @@
   <p class="kicker">HITOYOMI — ORIGINAL SHORT STORIES</p>
   <h1>ひとよみ<span class="dot">。</span></h1>
   <p class="lead">すきま時間に、読み切る満足感を。</p>
-  <p class="sub">掲載作品はすべて書き下ろしのオリジナル短編。1作品は約10分（最長でも12分）で読み切れる長さにそろえました。小説本文に加えて、マンガ版も順次公開しています。</p>
+  <p class="sub">掲載作品はすべて書き下ろしのオリジナル短編。1作品は約10分で読み切れる長さにそろえました。小説本文に加えて、マンガ版も順次公開しています。</p>
   <div class="stats">
     <div class="stat"><div class="num" id="stat-works">–</div><div class="lbl">掲載作品</div></div>
     <div class="stat"><div class="num">18</div><div class="lbl">カテゴリ</div></div>
-    <div class="stat"><div class="num"><span id="stat-minutes">–</span><span style="font-size:18px">分以内</span></div><div class="lbl">すべての作品の読了時間</div></div>
+    <div class="stat"><div class="num">約10<span style="font-size:18px">分</span></div><div class="lbl">1作品の読了時間の目安</div></div>
   </div>
   <p class="scroll-hint">▼ SCROLL</p>
 </div></section>
@@ -79,7 +79,6 @@
 <script src="assets/app.js"></script>
 <script>
 document.getElementById("stat-works").textContent = WORKS.length;
-document.getElementById("stat-minutes").textContent = Math.max(...WORKS.map(w => minutesOf(w)));
 document.getElementById("genre-chips").innerHTML = GENRES.map(g => {
   const n = WORKS.filter(w => w.genre === g.key).length;
   const countHtml = n ? `<span class="gcount-chip">${n} 作品</span>` : `<span class="gcount-chip">近日公開</span>`;

@@ -3495,7 +3495,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/gourmet-006.webp"
  },
  {
   "id": "animal-006",
@@ -3525,7 +3526,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/animal-006.webp"
  },
  {
   "id": "romance-007",
@@ -3556,7 +3558,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/romance-007.webp"
  },
  {
   "id": "mystery-007",
@@ -3587,7 +3590,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/mystery-007.webp"
  },
  {
   "id": "suspense-007",
@@ -3618,7 +3622,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/suspense-007.webp"
  },
  {
   "id": "horror-007",
@@ -3649,7 +3654,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/horror-007.webp"
  },
  {
   "id": "sf-007",
@@ -3680,7 +3686,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/sf-007.webp"
  },
  {
   "id": "comedy-007",
@@ -3711,7 +3718,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/comedy-007.webp"
  },
  {
   "id": "historical-007",
@@ -3742,7 +3750,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/historical-007.webp"
  },
  {
   "id": "fantasy-007",
@@ -3773,7 +3782,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/fantasy-007.webp"
  },
  {
   "id": "youth-007",
@@ -3804,7 +3814,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/youth-007.webp"
  },
  {
   "id": "drama-007",
@@ -3835,7 +3846,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/drama-007.webp"
  },
  {
   "id": "family-007",
@@ -3866,7 +3878,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/family-007.webp"
  },
  {
   "id": "work-007",
@@ -3897,7 +3910,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/work-007.webp"
  },
  {
   "id": "sports-007",
@@ -3929,7 +3943,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/sports-007.webp"
  },
  {
   "id": "adventure-007",
@@ -3961,7 +3976,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/adventure-007.webp"
  },
  {
   "id": "daily-007",

@@ -4010,7 +4010,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/daily-007.webp"
  },
  {
   "id": "tearjerker-007",
@@ -4107,7 +4108,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/animal-007.webp"
  },
  {
   "id": "romance-008",
@@ -4139,7 +4141,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/romance-008.webp"
  },
  {
   "id": "mystery-008",
@@ -4171,7 +4174,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/mystery-008.webp"
  },
  {
   "id": "suspense-008",
@@ -4202,7 +4206,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/suspense-008.webp"
  },
  {
   "id": "horror-008",
@@ -4233,7 +4238,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/horror-008.webp"
  },
  {
   "id": "sf-008",
@@ -4264,7 +4270,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/sf-008.webp"
  },
  {
   "id": "comedy-008",
@@ -4295,7 +4302,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/comedy-008.webp"
  },
  {
   "id": "historical-008",
@@ -4326,7 +4334,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/historical-008.webp"
  },
  {
   "id": "fantasy-008",
@@ -4357,7 +4366,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/fantasy-008.webp"
  },
  {
   "id": "youth-008",
@@ -4388,7 +4398,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/youth-008.webp"
  },
  {
   "id": "drama-008",
@@ -4419,7 +4430,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/drama-008.webp"
  },
  {
   "id": "family-008",
@@ -4450,7 +4462,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/family-008.webp"
  },
  {
   "id": "work-008",
@@ -4481,7 +4494,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/work-008.webp"
  },
  {
   "id": "sports-008",

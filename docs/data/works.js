@@ -4042,7 +4042,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/tearjerker-007.webp"
  },
  {
   "id": "gourmet-007",
@@ -4073,7 +4074,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/gourmet-007.webp"
  },
  {
   "id": "animal-007",

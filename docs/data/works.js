@@ -6424,7 +6424,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/daily-011.webp"
  },
  {
   "id": "tearjerker-011",
@@ -6456,7 +6457,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/tearjerker-011.webp"
  },
  {
   "id": "gourmet-011",

@@ -9141,7 +9141,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/comedy-015.webp"
  },
  {
   "id": "historical-015",
@@ -9172,7 +9173,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/historical-015.webp"
  },
  {
   "id": "sports-015",
@@ -9203,7 +9205,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/sports-015.webp"
  },
  {
   "id": "suspense-015",
@@ -9234,7 +9237,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/suspense-015.webp"
  },
  {
   "id": "tearjerker-015",
@@ -9265,7 +9269,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/tearjerker-015.webp"
  },
  {
   "id": "drama-016",
@@ -9296,7 +9301,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/drama-016.webp"
  },
  {
   "id": "mystery-018",
@@ -9327,7 +9333,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/mystery-018.webp"
  },
  {
   "id": "romance-018",
@@ -9358,7 +9365,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/romance-018.webp"
  },
  {
   "id": "fantasy-017",
@@ -9389,7 +9397,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/fantasy-017.webp"
  },
  {
   "id": "horror-017",
@@ -9420,7 +9429,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/horror-017.webp"
  },
  {
   "id": "youth-017",
@@ -9451,7 +9461,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/youth-017.webp"
  },
  {
   "id": "family-017",
@@ -9482,7 +9493,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/family-017.webp"
  },
  {
   "id": "daily-016",
@@ -9513,7 +9525,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/daily-016.webp"
  },
  {
   "id": "gourmet-016",
@@ -9544,7 +9557,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/gourmet-016.webp"
  },
  {
   "id": "work-017",
@@ -9575,7 +9589,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/work-017.webp"
  },
  {
   "id": "mystery-019",
@@ -9606,7 +9621,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/mystery-019.webp"
  },
  {
   "id": "romance-019",

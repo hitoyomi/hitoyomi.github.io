@@ -10677,7 +10677,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/sf-018.webp"
  },
  {
   "id": "sports-017",
@@ -10708,7 +10709,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/sports-017.webp"
  },
  {
   "id": "suspense-017",
@@ -10739,7 +10741,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/suspense-017.webp"
  },
  {
   "id": "tearjerker-017",
@@ -10770,7 +10773,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/tearjerker-017.webp"
  },
  {
   "id": "work-020",
@@ -10832,7 +10836,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/youth-020.webp"
  },
  {
   "id": "adventure-018",
@@ -10863,7 +10868,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/adventure-018.webp"
  },
  {
   "id": "animal-018",
@@ -10894,7 +10900,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/animal-018.webp"
  },
  {
   "id": "comedy-018",
@@ -10925,7 +10932,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/comedy-018.webp"
  },
  {
   "id": "daily-020",
@@ -10987,7 +10995,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/drama-019.webp"
  },
  {
   "id": "fantasy-021",
@@ -11018,7 +11027,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/fantasy-021.webp"
  },
  {
   "id": "gourmet-020",
@@ -11049,7 +11059,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/gourmet-020.webp"
  },
  {
   "id": "historical-018",
@@ -11080,7 +11091,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/historical-018.webp"
  },
  {
   "id": "horror-020",

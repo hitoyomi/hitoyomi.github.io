@@ -10805,7 +10805,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/work-020.webp"
  },
  {
   "id": "youth-020",
@@ -10964,7 +10965,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/daily-020.webp"
  },
  {
   "id": "drama-019",
@@ -11123,7 +11125,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/horror-020.webp"
  },
  {
   "id": "mystery-021",
@@ -11154,7 +11157,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/mystery-021.webp"
  },
  {
   "id": "romance-021",

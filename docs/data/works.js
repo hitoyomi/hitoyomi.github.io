@@ -13268,7 +13268,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/sf-023.webp"
  },
  {
   "id": "sports-022",
@@ -13299,7 +13300,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/sports-022.webp"
  },
  {
   "id": "suspense-022",
@@ -13330,7 +13332,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/suspense-022.webp"
  },
  {
   "id": "tearjerker-022",
@@ -13361,7 +13364,8 @@ const WORKS = [
    "status": "none",
    "cover": null,
    "script": null
-  }
+  },
+  "cover": "covers/tearjerker-022.webp"
  },
  {
   "id": "work-023",
